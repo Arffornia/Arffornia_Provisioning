@@ -19,10 +19,9 @@
 # Keep each line short (about 45 characters), the server list is narrow.
 #
 # Languages: the server-list ping does not say which language the player uses, so the proxy
-# sends the entry in both languages and the game picks the player's own (Minecraft 1.20.3+;
-# the Arffornia mod's lang files make the choice, and its title screen and loading screen show
-# the second line). A client without the mod shows the language of the last player who joined
-# from the same address (remembered in memory only), else `default-language`.
+# sends the entry in both languages and the game shows the player's own (needs the Arffornia
+# mod; the title screen and loading screen show the second line too). Without the mod, players
+# see the language last used from their address (kept in memory only), else `default-language`.
 # `header` and the per-entry `header` take either one text for every language or `en:`/`fr:`.
 #
 # How an entry is chosen on a given day:
@@ -78,7 +77,7 @@ entries:
       en: "<bold><gradient:#ffd700:#ff8c00>Arffornia</gradient></bold> <yellow>✦</yellow> <gold>Happy New Year!</gold>"
       fr: "<bold><gradient:#ffd700:#ff8c00>Arffornia</gradient></bold> <yellow>✦</yellow> <gold>Bonne année !</gold>"
     en: "<yellow>May your TPS stay at 20 all year."
-    fr: "<yellow>Bonne année ! Que tes TPS restent à 20."
+    fr: "<yellow>Que tes TPS restent à 20 toute l'année."
   - id: valentine
     dates: "02-14"
     en: "<red>Roses are red, and so is redstone."
