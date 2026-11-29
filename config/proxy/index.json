@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-28T10:20:41.267Z",
+  "generatedAt": "2026-11-29T20:22:08.067Z",
   "files": [
     {
       "path": "forwarding.secret.txt",
@@ -13,7 +13,7 @@
     },
     {
       "path": "plugins/arffornia_proxy/motd.yml",
-      "hash": "8d41695c935290a9b616524bc7a7ee9def000960",
+      "hash": "c3c513d2c2b18d7abbe773608414586d9d4701d5",
       "override": true
     },
     {

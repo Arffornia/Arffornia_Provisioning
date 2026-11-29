@@ -18,9 +18,12 @@
 # (<age:2016> is 10 in 2026).
 # Keep each line short (about 45 characters), the server list is narrow.
 #
-# Languages: the server-list ping does not say which language the player uses. The proxy
-# remembers, in memory only, the language of players who joined recently from the same
-# address; everyone else sees `default-language`.
+# Languages: the server-list ping does not say which language the player uses, so the proxy
+# sends the entry in both languages and the game picks the player's own (Minecraft 1.20.3+;
+# the Arffornia mod's lang files make the choice, and its title screen and loading screen show
+# the second line). A client without the mod shows the language of the last player who joined
+# from the same address (remembered in memory only), else `default-language`.
+# `header` and the per-entry `header` take either one text for every language or `en:`/`fr:`.
 #
 # How an entry is chosen on a given day:
 #   1. keep the entries whose `dates` match today (no `dates` = every day);
@@ -40,7 +43,9 @@ settings:
   timezone: Europe/Paris
   remember-player-language: true
   # First line, shown above every entry unless the entry sets its own `header`.
-  header: "<bold><gradient:#09add3:#7ee8fa>Arffornia</gradient></bold> <dark_gray>»</dark_gray> <gray>modded survival 1.21.1</gray>"
+  header:
+    en: "<bold><gradient:#09add3:#7ee8fa>Arffornia</gradient></bold> <dark_gray>»</dark_gray> <gray>modded survival 1.21.1</gray>"
+    fr: "<bold><gradient:#09add3:#7ee8fa>Arffornia</gradient></bold> <dark_gray>»</dark_gray> <gray>survie moddée 1.21.1</gray>"
 
 entries:
   # ---------------------------------------------------------------- everyday quotes
@@ -69,7 +74,9 @@ entries:
   # ---------------------------------------------------------------- yearly events
   - id: new-year
     dates: "12-31..01-02"
-    header: "<bold><gradient:#ffd700:#ff8c00>Arffornia</gradient></bold> <yellow>✦</yellow> <gold>Happy New Year!</gold>"
+    header:
+      en: "<bold><gradient:#ffd700:#ff8c00>Arffornia</gradient></bold> <yellow>✦</yellow> <gold>Happy New Year!</gold>"
+      fr: "<bold><gradient:#ffd700:#ff8c00>Arffornia</gradient></bold> <yellow>✦</yellow> <gold>Bonne année !</gold>"
     en: "<yellow>May your TPS stay at 20 all year."
     fr: "<yellow>Bonne année ! Que tes TPS restent à 20."
   - id: valentine
@@ -78,13 +85,17 @@ entries:
     fr: "<red>Les roses sont rouges, la redstone aussi."
   - id: april-fools
     dates: "04-01"
-    header: "<bold><rainbow>Arffornia</rainbow></bold> <dark_gray>»</dark_gray> <gray>now in 2D</gray>"
+    header:
+      en: "<bold><rainbow>Arffornia</rainbow></bold> <dark_gray>»</dark_gray> <gray>now in 2D</gray>"
+      fr: "<bold><rainbow>Arffornia</rainbow></bold> <dark_gray>»</dark_gray> <gray>désormais en 2D</gray>"
     en: "<white>Minecraft 2 is out! <dark_gray>(No.)"
     fr: "<white>Minecraft 2 est sorti ! <dark_gray>(Non.)"
   - id: anniversary
     # Arffornia was founded on 26 July 2016.
     dates: "07-26"
-    header: "<bold><gradient:#09add3:#f59e0b>Arffornia</gradient></bold> <gold>★</gold> <yellow>happy birthday!</yellow>"
+    header:
+      en: "<bold><gradient:#09add3:#f59e0b>Arffornia</gradient></bold> <gold>★</gold> <yellow>happy birthday!</yellow>"
+      fr: "<bold><gradient:#09add3:#f59e0b>Arffornia</gradient></bold> <gold>★</gold> <yellow>joyeux anniversaire !</yellow>"
     en: "<yellow>Arffornia turns <age:2016> today! Thanks!"
     fr: "<yellow>Arffornia a <age:2016> ans aujourd'hui !"
   - id: fete-de-la-musique
@@ -97,22 +108,30 @@ entries:
     fr: "<blue>14 juillet :</blue> <white>à vos</white> <red>feux d'artifice !"
   - id: halloween-mining
     dates: "10-24..10-31"
-    header: "<bold><gradient:#ff7a00:#7b2cbf>Arffornia</gradient></bold> <dark_gray>»</dark_gray> <gold>☠ spooky season</gold>"
+    header:
+      en: "<bold><gradient:#ff7a00:#7b2cbf>Arffornia</gradient></bold> <dark_gray>»</dark_gray> <gold>☠ spooky season</gold>"
+      fr: "<bold><gradient:#ff7a00:#7b2cbf>Arffornia</gradient></bold> <dark_gray>»</dark_gray> <gold>☠ saison de la frousse</gold>"
     en: "<gray>Something is mining right behind you..."
     fr: "<gray>Quelque chose creuse juste derrière toi..."
   - id: halloween-wither
     dates: "10-24..10-31"
-    header: "<bold><gradient:#ff7a00:#7b2cbf>Arffornia</gradient></bold> <dark_gray>»</dark_gray> <gold>☠ spooky season</gold>"
+    header:
+      en: "<bold><gradient:#ff7a00:#7b2cbf>Arffornia</gradient></bold> <dark_gray>»</dark_gray> <gold>☠ spooky season</gold>"
+      fr: "<bold><gradient:#ff7a00:#7b2cbf>Arffornia</gradient></bold> <dark_gray>»</dark_gray> <gold>☠ saison de la frousse</gold>"
     en: "<dark_purple>Trick or treat? The Wither chose trick."
     fr: "<dark_purple>Un bonbon ou un sort ? Le Wither a choisi."
   - id: christmas-golems
     dates: "12-20..12-26"
-    header: "<bold><gradient:#e63946:#2a9d8f>Arffornia</gradient></bold> <dark_gray>»</dark_gray> <white>❄ Merry Christmas</white>"
+    header:
+      en: "<bold><gradient:#e63946:#2a9d8f>Arffornia</gradient></bold> <dark_gray>»</dark_gray> <white>❄ Merry Christmas</white>"
+      fr: "<bold><gradient:#e63946:#2a9d8f>Arffornia</gradient></bold> <dark_gray>»</dark_gray> <white>❄ Joyeux Noël</white>"
     en: "<white>Snow golems are on duty. Stay warm!"
     fr: "<white>Les golems de neige sont de service !"
   - id: christmas-hoppers
     dates: "12-20..12-26"
-    header: "<bold><gradient:#e63946:#2a9d8f>Arffornia</gradient></bold> <dark_gray>»</dark_gray> <white>❄ Joyeux Noël</white>"
+    header:
+      en: "<bold><gradient:#e63946:#2a9d8f>Arffornia</gradient></bold> <dark_gray>»</dark_gray> <white>❄ Merry Christmas</white>"
+      fr: "<bold><gradient:#e63946:#2a9d8f>Arffornia</gradient></bold> <dark_gray>»</dark_gray> <white>❄ Joyeux Noël</white>"
     en: "<green>Santa switched to hoppers this year."
     fr: "<green>Le père Noël est passé aux entonnoirs."
 
