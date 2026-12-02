@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-28T14:55:44.930Z",
+  "generatedAt": "2026-12-02T13:56:59.758Z",
   "files": [
     {
       "path": "config/.gitkeep",
@@ -17,6 +17,11 @@
       "override": true
     },
     {
+      "path": "config/ftbchunks-world.snbt",
+      "hash": "d9146dd935fa1dd2c75354a5dd09808ca60a8e0a",
+      "override": true
+    },
+    {
       "path": "config/sdrp-common.json",
       "hash": "60c8109a1091346529ec7fbcdc8b717ffe811d4e",
       "override": true
@@ -29,11 +34,6 @@
     {
       "path": "defaultconfigs/ftbchunks/client-config.snbt",
       "hash": "7b0af25f8dbfaaa8ae37b312a5b787c8f2134f65",
-      "override": true
-    },
-    {
-      "path": "defaultconfigs/ftbchunks/ftbchunks-world.snbt",
-      "hash": "b16a1a908466f2a470394754c28a1a9867bb341f",
       "override": true
     },
     {
@@ -1769,6 +1769,11 @@
     {
       "path": "kubejs/server_scripts/recipe_removals.js",
       "hash": "d49cde7a2bbe04ac61aec9f50cf42af9b0159121",
+      "override": true
+    },
+    {
+      "path": "kubejs/server_scripts/tutorial_gate.js",
+      "hash": "46adebc5de0e1c284147b55d583b07ecf2440b87",
       "override": true
     },
     {
