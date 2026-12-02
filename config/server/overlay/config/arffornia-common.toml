@@ -1,0 +1,4 @@
+#Configuration for the Arffornia API connection
+[api]
+	#The base URL for the Arffornia API.
+	baseUrl = "${CFG_API_BASE_URL}"
