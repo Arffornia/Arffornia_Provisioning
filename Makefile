@@ -18,7 +18,7 @@ test:
 build:
 	npm run build
 
-# Regenerate config/*/index.json (CI does this on main; run it locally before a content PR).
+# Assemble config/{server,launcher}/storage from shared + overlay and regenerate config/*/index.json (CI does the indexes on main; run it locally before a content PR).
 indexes:
 	npm run indexes
 

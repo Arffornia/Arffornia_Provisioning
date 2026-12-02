@@ -31,7 +31,7 @@ docker run --rm -v "$(pwd)/data:/data" -e KIND=server config-updater:dev
 | `make check` | typecheck, tests, build (same as CI) |
 | `make test` | Jest tests |
 | `make build` | compile `src/` to `dist/` |
-| `make indexes` | regenerate `config/*/index.json` from `storage/` |
+| `make indexes` | regenerate `config/*/index.json` (assembling the server and launcher `storage/` from shared + overlay first) |
 | `make docker` | build the config-updater image |
 
 ## Configuration (config-updater environment)
@@ -49,7 +49,7 @@ No secret is committed. Files in `storage/` contain `${CFG_*}` placeholders (for
 from Kubernetes Secrets backed by Vault (infra repo). Launcher copies keep placeholders or empty values.
 
 ## Changing the modpack
-1. Edit `config/<kind>/modList.json` or files under `config/<kind>/storage/`.
+1. Edit `config/<kind>/modList.json` or files under `config/shared/storage/`, `config/{server,launcher}/overlay/` or `config/proxy/storage/`.
 2. Run `make indexes` and `make check`.
 3. Open a **content** PR (`content(<kind>): ...`). Do not mix it with tooling changes.
 4. On merge, the `Generate External Files Index` workflow regenerates and commits the indexes.
