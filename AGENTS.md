@@ -45,7 +45,8 @@ make docker
   (no `§` codes); KubeJS lives once in `config/shared/storage/kubejs`. Enforced by `tests/i18n-data.test.ts`.
 - Nexus_Mods is the owner's library: improve it (in its repo), never replace it.
 - Never commit secret values.
-- Agents may merge their own PRs (squash) after CI is green and an agent review found no blocking issue. Agents never tag, release, push to main directly, or change production.
+- Agents may merge their own PR after green CI and an `/arffornia:review` stamp (owner decision 2026-11-07, docs/decisions/log.md). Tags, releases and production changes are the owner's.
+- Owner decisions: docs/decisions/log.md in Arffornia/docs.
 - Infra (TheGostsniperfr/infra) is a separate repo: do not change it from here.
 
 ## Testing strategy
