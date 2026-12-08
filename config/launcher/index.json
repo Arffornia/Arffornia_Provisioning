@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-02T13:56:59.758Z",
+  "generatedAt": "2026-12-08T14:11:03.787Z",
   "files": [
     {
       "path": "config/.gitkeep",
@@ -309,6 +309,41 @@
     {
       "path": "kubejs/data/create/worldgen/placed_feature/zinc_ore.json",
       "hash": "6b7699eda33530534f195054b51ecddc1ea2934e",
+      "override": true
+    },
+    {
+      "path": "kubejs/data/createaddition/recipe/compat/ae2/charged_certus_quartz.json",
+      "hash": "9fc527085a33a172d6ab280e546699ad27df6686",
+      "override": true
+    },
+    {
+      "path": "kubejs/data/createaddition/recipe/compat/immersiveengineering/rolling/aluminum_ingot.json",
+      "hash": "9fc527085a33a172d6ab280e546699ad27df6686",
+      "override": true
+    },
+    {
+      "path": "kubejs/data/createaddition/recipe/compat/immersiveengineering/rolling/aluminum_plate.json",
+      "hash": "9fc527085a33a172d6ab280e546699ad27df6686",
+      "override": true
+    },
+    {
+      "path": "kubejs/data/createaddition/recipe/compat/immersiveengineering/rolling/lead_plate.json",
+      "hash": "9fc527085a33a172d6ab280e546699ad27df6686",
+      "override": true
+    },
+    {
+      "path": "kubejs/data/createaddition/recipe/compat/immersiveengineering/rolling/steel_ingot.json",
+      "hash": "9fc527085a33a172d6ab280e546699ad27df6686",
+      "override": true
+    },
+    {
+      "path": "kubejs/data/createaddition/recipe/compat/immersiveengineering/rolling/steel_plate.json",
+      "hash": "9fc527085a33a172d6ab280e546699ad27df6686",
+      "override": true
+    },
+    {
+      "path": "kubejs/data/createaddition/recipe/compat/immersiveengineering/sphalerite.json",
+      "hash": "9fc527085a33a172d6ab280e546699ad27df6686",
       "override": true
     },
     {
