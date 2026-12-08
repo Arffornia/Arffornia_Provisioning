@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-08T14:11:03.716Z",
+  "generatedAt": "2026-12-08T16:31:27.619Z",
   "files": [
     {
       "path": "config/.gitkeep",
@@ -169,6 +169,16 @@
     {
       "path": "kubejs/assets/kubejs/lang/fr_fr.json",
       "hash": "2480e4bd23f70acc186be273049cd419f4a0a235",
+      "override": true
+    },
+    {
+      "path": "kubejs/assets/playeremotes/lang/en_us.json",
+      "hash": "1ab03458ea41bc0684e82112b4721ffeed0c6cc0",
+      "override": true
+    },
+    {
+      "path": "kubejs/assets/playeremotes/lang/fr_fr.json",
+      "hash": "a6771d533432582ec79963e7c0577118bd9ece99",
       "override": true
     },
     {

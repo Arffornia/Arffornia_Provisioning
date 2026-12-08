@@ -2276,6 +2276,13 @@
       "hash": "5ec0593a52d5b0e8ba7067f023e0fbe3d21101bd",
       "size": 247404
     },
+    "modrinth:L2nfs864": {
+      "path": "mods/playeremotes-neoforge-2.0.3+1.21.1.jar",
+      "url": "https://cdn.modrinth.com/data/TfUCUpDy/versions/L2nfs864/playeremotes-neoforge-2.0.3%2B1.21.1.jar",
+      "hashType": "sha1",
+      "hash": "40b3ddff1a2c5b50fcc8d5b733978935ab2457cb",
+      "size": 454915
+    },
     "modrinth:VfbdrEu0": {
       "path": "mods/cc-tweaked-1.21.1-forge-1.116.2.jar",
       "url": "https://cdn.modrinth.com/data/gu7yAYhd/versions/VfbdrEu0/cc-tweaked-1.21.1-forge-1.116.2.jar",
