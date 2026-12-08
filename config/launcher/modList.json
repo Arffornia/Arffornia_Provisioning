@@ -1639,6 +1639,10 @@
             {
                 "displayName": "Create Crafts & Additions",
                 "versionId": "zBlHCLs2"
+            },
+            {
+                "displayName": "PlayerEmotes",
+                "versionId": "L2nfs864"
             }
         ],
         "github-releases": [
