@@ -2289,6 +2289,13 @@
       "hashType": "sha1",
       "hash": "415479a12c8a541f3cb7604bc29d9aefc811fd22",
       "size": 518995
+    },
+    "modrinth:zBlHCLs2": {
+      "path": "mods/createaddition-1.5.1.jar",
+      "url": "https://cdn.modrinth.com/data/kU1G12Nn/versions/zBlHCLs2/createaddition-1.5.1.jar",
+      "hashType": "sha1",
+      "hash": "9b04f81e14739275e198e492c14364702720808b",
+      "size": 1609075
     }
   }
 }
