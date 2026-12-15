@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-08T18:38:16.581Z",
+  "generatedAt": "2026-12-15T14:00:50.091Z",
   "files": [
     {
       "path": "config/.gitkeep",
@@ -18,7 +18,7 @@
     },
     {
       "path": "config/arffornia-server.toml",
-      "hash": "f60fd9ce45a4384d22cac822d44b773707e2cc15",
+      "hash": "03c4f3ac5d424e95083b4cc3f60c7b24d14f1ccc",
       "override": true
     },
     {

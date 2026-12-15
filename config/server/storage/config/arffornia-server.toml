@@ -4,3 +4,8 @@
 	clientId = "${CFG_SVC_ID}"
 	#The service account Client Secret for API authentication. Keep this file private.
 	clientSecret = "${CFG_SVC_PASSWORD}"
+#Admin tools for test servers (dedicated server only)
+[admin]
+	#"true" lets admins run /arffornia admin reset <player> (back to a first join). Staging and the playtest slot only, never production.
+	#A server without CFG_ALLOW_ACCOUNT_RESET keeps the placeholder text, which means off.
+	allowAccountReset = "${CFG_ALLOW_ACCOUNT_RESET}"
