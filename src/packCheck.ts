@@ -27,7 +27,7 @@ export class PackCheck {
     private readonly mods: Set<string>;
     readonly problems: Problem[] = [];
 
-    constructor(registry: PackRegistry) {
+    constructor(private readonly registry: PackRegistry) {
         this.items = new Set(registry.items);
         this.itemTags = new Set(registry.itemTags);
         this.mods = new Set([...registry.mods, ...registry.items.map((item) => item.split(":")[0])]);
@@ -47,7 +47,7 @@ export class PackCheck {
     private checkRef(where: string, kind: "output" | "input", ref: string): void {
         const id = ref.trim().replace(/^\d+x\s+/, "").replace(/[[{].*$/s, "");
         if (id.startsWith("#")) {
-            if (!this.itemTags.has(id.slice(1))) this.report(where, "tag", id);
+            if (!this.itemTags.has(id.slice(1))) this.report(where, kind === "output" ? "output" : "tag", id);
         } else if (!this.items.has(id)) {
             this.report(where, kind, id);
         }
@@ -103,10 +103,20 @@ export class PackCheck {
         if (Array.isArray(node)) {
             node.forEach((child) => this.checkLootTable(where, child));
         } else if (isObject(node) && this.conditionsHold(node)) {
-            if (node.type === "minecraft:item" && typeof node.name === "string") this.checkRef(where, "output", node.name);
+            if (/^(minecraft:)?item$/.test(String(node.type)) && typeof node.name === "string") this.checkRef(where, "output", node.name);
             if (node.type === "minecraft:tag" && typeof node.name === "string") this.checkRef(where, "output", `#${node.name}`);
             Object.values(node).forEach((child) => this.checkLootTable(where, child));
         }
+    }
+
+    /**
+     * Recipes the game loaded that can give nothing: a mod may name a tag as its result, and the tag is empty here.
+     * Their ingredients are not checked, mods leave plenty of recipes for absent mods.
+     */
+    checkDump(recipes: { id: string; json?: unknown }[]): void {
+        const dumped = new PackCheck(this.registry);
+        recipes.forEach(({ id, json }) => dumped.checkRecipe(id, json));
+        this.problems.push(...dumped.problems.filter((problem) => problem.kind === "output"));
     }
 
     checkStorage(storageDir: string): void {

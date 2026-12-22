@@ -46,5 +46,41 @@
         "kind": "output",
         "ref": "littletiles:colored_white_lava_flowing",
         "why": "A loot table of LittleTiles names a flowing fluid block, which has no item. Harmless, and not ours."
+    },
+    {
+        "where": "mysticalagriculture:essence/gems/apatite",
+        "kind": "output",
+        "ref": "#c:gems/apatite",
+        "why": "The mod makes this material only when another mod brings it; none does, so the recipe gives nothing."
+    },
+    {
+        "where": "mysticalagriculture:essence/common/iridium_ingot",
+        "kind": "output",
+        "ref": "#c:ingots/iridium",
+        "why": "The mod makes this material only when another mod brings it; none does, so the recipe gives nothing."
+    },
+    {
+        "where": "mysticalagriculture:essence/common/niter",
+        "kind": "output",
+        "ref": "#c:dusts/niter",
+        "why": "The mod makes this material only when another mod brings it; none does, so the recipe gives nothing."
+    },
+    {
+        "where": "mysticalagriculture:essence/common/rubber",
+        "kind": "output",
+        "ref": "#c:rubbers",
+        "why": "The mod makes this material only when another mod brings it; none does, so the recipe gives nothing."
+    },
+    {
+        "where": "occultism:miner/ores/iridium_ore",
+        "kind": "output",
+        "ref": "#c:ores/iridium",
+        "why": "The mod makes this material only when another mod brings it; none does, so the recipe gives nothing."
+    },
+    {
+        "where": "advanced_ae:quantum_infusion",
+        "kind": "output",
+        "ref": "advanced_ae:quantum_infusion_source",
+        "why": "A fluid, written like an item. The recipe works."
     }
 ]

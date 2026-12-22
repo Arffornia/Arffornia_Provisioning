@@ -3,7 +3,7 @@ import * as os from "os";
 import * as path from "path";
 import { PackCheck, Problem } from "../src/packCheck";
 import { listProfiles, ModList, modProjects, profileKind } from "../src/packProfile";
-import { missingItemsInLog, modIds, readRegistry } from "../src/packRegistry";
+import { buildRegistry, missingItemsInLog, modIds, readRegistry, writeRegistry } from "../src/packRegistry";
 
 const ROOT = path.join(__dirname, "..");
 const CONFIG = path.join(ROOT, "config");
@@ -126,7 +126,50 @@ describe("PackCheck on essentials kits", () => {
     });
 });
 
+describe("PackCheck on the recipes of a booted server", () => {
+    it("reports a result tag that holds no item, and ignores the ingredients", () => {
+        const check = new PackCheck(registry);
+
+        check.checkDump([{ id: "a:b", json: { type: "x:y", ingredient: { item: "zzz:absent" }, result: { tag: "c:gems/apatite" } } }]);
+
+        expect(check.problems).toEqual([{ where: "a:b", kind: "output", ref: "#c:gems/apatite" }]);
+    });
+});
+
+describe("PackCheck on recipe conditions", () => {
+    const loaded = { type: "neoforge:mod_loaded", modid: "create" };
+    const absent = { type: "neoforge:mod_loaded", modid: "railcraft" };
+    it.each([
+        [{ type: "neoforge:not", value: absent }, true],
+        [{ type: "neoforge:not", value: loaded }, false],
+        [{ type: "neoforge:and", values: [loaded, absent] }, false],
+        [{ type: "neoforge:or", values: [loaded, absent] }, true],
+        [{ type: "neoforge:tag_empty", tag: "c:ingots/iron" }, false],
+        [{ type: "neoforge:tag_empty", tag: "c:ingots/tin" }, true],
+        [{ type: "neoforge:item_exists", item: "minecraft:wheat" }, true],
+        [{ type: "neoforge:false" }, false],
+    ])("%j decides whether the recipe is checked: %s", (condition, isChecked) => {
+        const found = refs(recipe({ "neoforge:conditions": [condition], type: "x:y", result: { id: "railcraft:brass_ingot" } }));
+
+        expect(found.length > 0).toBe(isChecked);
+    });
+});
+
 describe("registry of a booted server", () => {
+    it("comes back from disk as it was built from the dump", () => {
+        const dir = fs.mkdtempSync(path.join(os.tmpdir(), "pack-registry-"));
+        try {
+            fs.writeFileSync(path.join(dir, "items.jsonl"), `{"id":"b:y"}\n{"id":"a:x"}\n`);
+            fs.writeFileSync(path.join(dir, "tags.json"), JSON.stringify({ "c:full": ["a:x"], "c:empty": [] }));
+
+            writeRegistry(dir, "demo", buildRegistry(dir, { mods: { curseforge: [{ displayName: "A", projectId: "1", fileId: "2" }] } }, ["b", "a"]));
+
+            expect(readRegistry(dir, "demo")).toEqual({ schema: 1, projects: ["curseforge:1"], mods: ["a", "b"], items: ["a:x", "b:y"], itemTags: ["c:full"] });
+        } finally {
+            fs.rmSync(dir, { recursive: true, force: true });
+        }
+    });
+
     it("reads every mod id of a jar and none of its dependencies", () => {
         const toml = `modLoader="javafml"
 [[mods]]
@@ -162,7 +205,7 @@ describe.each(PACKS)("$pack pack", ({ pack, serverKind, kinds }) => {
     it("only gives and needs items that exist, apart from packs/<pack>.known.json", () => {
         const knownFile = path.join(ROOT, "packs", `${pack}.known.json`);
         const known = fs.existsSync(knownFile) ? JSON.parse(fs.readFileSync(knownFile, "utf-8")) as (Problem & { why: string })[] : [];
-        const inFiles = known.filter((p) => p.where !== "server log");
+        const inFiles = known.filter((p) => /^(kubejs|world)\//.test(p.where));
         const line = (p: Problem) => `${p.where}: ${p.kind} ${p.ref}`;
 
         const found = kinds.flatMap((kind) => {

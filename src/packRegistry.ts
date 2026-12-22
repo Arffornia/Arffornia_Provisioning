@@ -34,7 +34,7 @@ export function writeRegistry(root: string, pack: string, registry: PackRegistry
     fs.writeFileSync(registryPath(root, pack), zlib.gzipSync(JSON.stringify(registry), { level: 9 }));
 }
 
-function readJsonLines<T>(file: string): T[] {
+export function readJsonLines<T>(file: string): T[] {
     return fs.readFileSync(file, "utf-8").split("\n").filter((line) => line.trim() !== "").map((line) => JSON.parse(line) as T);
 }
 

@@ -6,6 +6,7 @@
 // - the launcher and server copies of the KubeJS client scripts and assets stay identical.
 import * as fs from "fs";
 import * as path from "path";
+import { listProfiles, profileKind } from "../src/packProfile";
 
 const ROOT = path.resolve(__dirname, "..");
 const CONFIG = path.join(ROOT, "config");
@@ -13,7 +14,9 @@ const LOCALES = ["en", "fr"];
 const MC_LOCALES = ["en_us", "fr_fr"];
 /** Field names that hold player-visible text in Arffornia's own JSON files. */
 const TEXT_FIELDS = new Set(["badge", "customDescription", "description", "title", "message", "text", "label", "tooltip"]);
-const KUBEJS_COPIES = ["launcher", "server"].map((t) => path.join(CONFIG, t, "storage", "kubejs"));
+const PACKS = [["launcher", "server"], ...listProfiles(CONFIG).map((p) => [profileKind(p, "launcher"), profileKind(p, "server")])]
+  .map((kinds) => kinds.map((t) => path.join(CONFIG, t, "storage", "kubejs")));
+const KUBEJS_COPIES = PACKS.flat();
 
 function walk(dir: string): string[] {
   if (!fs.existsSync(dir)) return [];
@@ -155,8 +158,7 @@ describe("player-visible text in Provisioning data", () => {
     expect(missing).toEqual([]);
   });
 
-  it("launcher and server KubeJS client scripts and assets are identical", () => {
-    const [launcher, server] = KUBEJS_COPIES;
+  it.each(PACKS)("%s and %s: client scripts and assets are identical", (launcher, server) => {
     for (const sub of ["client_scripts", "assets"]) {
       const files = (root: string) => walk(path.join(root, sub)).map((f) => path.relative(root, f)).sort();
       expect(files(server)).toEqual(files(launcher));
