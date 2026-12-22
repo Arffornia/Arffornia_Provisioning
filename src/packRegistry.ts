@@ -10,6 +10,8 @@ export interface PackRegistry {
     schema: number;
     /** Mods the dumped server had, without their versions. */
     projects: string[];
+    /** Mod ids: a mod without items still answers `Platform.isLoaded`. */
+    mods: string[];
     items: string[];
     /** Item tags that hold at least one item. */
     itemTags: string[];
@@ -36,18 +38,30 @@ function readJsonLines<T>(file: string): T[] {
     return fs.readFileSync(file, "utf-8").split("\n").filter((line) => line.trim() !== "").map((line) => JSON.parse(line) as T);
 }
 
-export interface DumpedRecipe { id: string; type: string; result?: { item?: string }; json?: unknown }
-
-export function readDump(dumpDir: string, modList: ModList): { registry: PackRegistry; recipes: DumpedRecipe[] } {
+export function buildRegistry(dumpDir: string, modList: ModList, mods: string[]): PackRegistry {
     const items = readJsonLines<{ id: string }>(path.join(dumpDir, "items.jsonl")).map((item) => item.id).sort();
     const tags = JSON.parse(fs.readFileSync(path.join(dumpDir, "tags.json"), "utf-8")) as Record<string, string[]>;
     return {
-        registry: {
-            schema: REGISTRY_SCHEMA,
-            projects: modProjects(modList).sort(),
-            items,
-            itemTags: Object.keys(tags).filter((tag) => tags[tag].length > 0).sort(),
-        },
-        recipes: readJsonLines<DumpedRecipe>(path.join(dumpDir, "recipes.jsonl")),
+        schema: REGISTRY_SCHEMA,
+        projects: modProjects(modList).sort(),
+        mods: [...mods].sort(),
+        items,
+        itemTags: Object.keys(tags).filter((tag) => tags[tag].length > 0).sort(),
     };
+}
+
+/** Ids of the mods a `META-INF/neoforge.mods.toml` declares. */
+export function modIds(modsToml: string): string[] {
+    return modsToml.split(/^\s*\[\[/m)
+        .filter((block) => /^mods\]\]/.test(block))
+        .flatMap((block) => /^\s*modId\s*=\s*["']([^"']+)["']/m.exec(block)?.[1] ?? []);
+}
+
+/**
+ * Items the server log says do not exist, mods' own recipes and loot tables included. The game drops such a recipe
+ * at load, so the dump cannot show it.
+ */
+export function missingItemsInLog(log: string): string[] {
+    const missing = log.matchAll(/Unknown registry key in ResourceKey\[minecraft:root \/ minecraft:item\]: ([a-z0-9_.-]+:[a-z0-9_.\/-]+)/g);
+    return [...new Set([...missing].map(([, id]) => id))].sort();
 }

@@ -81,6 +81,14 @@ describe("materializeProfile", () => {
         expect(() => materializeProfile(configDir, "demo", "server")).toThrow(message);
     });
 
+    it("writes an empty storage for a side that takes no file", () => {
+        profile({ files: {} });
+
+        materializeProfile(configDir, "demo", "server");
+
+        expect(fs.readdirSync(path.join(configDir, "demo-server", "storage"))).toEqual([]);
+    });
+
     it("refuses an overlay file that also comes from the full pack", () => {
         write("demo/overlay/server/kubejs/gate.js", "other");
 

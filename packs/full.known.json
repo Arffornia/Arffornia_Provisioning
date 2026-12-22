@@ -28,5 +28,23 @@
         "kind": "output",
         "ref": "mekanism:elite_mechanical_cable",
         "why": "Wrong name in the kits: the item is mekanism:elite_mechanical_pipe. The kit gives nothing for it."
+    },
+    {
+        "where": "server log",
+        "kind": "output",
+        "ref": "littletiles:colored_lava_flowing",
+        "why": "A loot table of LittleTiles names a flowing fluid block, which has no item. Harmless, and not ours."
+    },
+    {
+        "where": "server log",
+        "kind": "output",
+        "ref": "littletiles:colored_water_flowing",
+        "why": "A loot table of LittleTiles names a flowing fluid block, which has no item. Harmless, and not ours."
+    },
+    {
+        "where": "server log",
+        "kind": "output",
+        "ref": "littletiles:colored_white_lava_flowing",
+        "why": "A loot table of LittleTiles names a flowing fluid block, which has no item. Harmless, and not ours."
     }
 ]

@@ -131,6 +131,7 @@ export function materializeProfile(configDir: string, profileName: string, side:
 
     const storageDir = path.join(outDir, "storage");
     fs.rmSync(storageDir, { recursive: true, force: true });
+    fs.mkdirSync(storageDir, { recursive: true });
     for (const [file, content] of contents) {
         fs.mkdirSync(path.dirname(path.join(storageDir, file)), { recursive: true });
         fs.writeFileSync(path.join(storageDir, file), content);

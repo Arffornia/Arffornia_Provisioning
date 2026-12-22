@@ -1,7 +1,7 @@
 import * as fs from "fs";
 import * as path from "path";
 import * as vm from "vm";
-import { DumpedRecipe, PackRegistry } from "./packRegistry";
+import { PackRegistry } from "./packRegistry";
 
 export type ProblemKind = "output" | "input" | "tag" | "script";
 /** `ref` is an item id, `#tag`, or the error of a script that did not run. */
@@ -11,8 +11,11 @@ type Json = unknown;
 type JsonObject = Record<string, Json>;
 
 const OUTPUT_KEY = /result|output|secondar|tertiary/i;
-const NOT_AN_ITEM_KEY = /fluid|chemical|chance|catalyst|target|adjacent|entity|enchantment|predicate|sound|conditions$/i;
+const NOT_AN_ITEM_KEY = /fluid|chemical|chance|catalyst|target|adjacent|entity|enchantment|^predicate|sound|conditions$/i;
 const ID = /^[a-z0-9_.-]+:[a-z0-9_./-]+$/;
+
+/** Keys that hold an item id as a plain string. */
+const ITEM_KEY = /^items?$/;
 
 const isObject = (value: Json): value is JsonObject => typeof value === "object" && value !== null && !Array.isArray(value);
 /** Mods write a fluid stack as `{id|tag, amount}` and an item stack as `{id|item|tag, count}`. */
@@ -21,17 +24,17 @@ const isFluidStack = (node: JsonObject) => "amount" in node && !("count" in node
 export class PackCheck {
     private readonly items: Set<string>;
     private readonly itemTags: Set<string>;
-    private readonly namespaces: Set<string>;
+    private readonly mods: Set<string>;
     readonly problems: Problem[] = [];
 
     constructor(registry: PackRegistry) {
         this.items = new Set(registry.items);
         this.itemTags = new Set(registry.itemTags);
-        this.namespaces = new Set(registry.items.map((item) => item.split(":")[0]));
+        this.mods = new Set([...registry.mods, ...registry.items.map((item) => item.split(":")[0])]);
     }
 
     isLoaded(mod: string): boolean {
-        return this.namespaces.has(mod);
+        return this.mods.has(mod);
     }
 
     private report(where: string, kind: ProblemKind, ref: string): void {
@@ -64,12 +67,11 @@ export class PackCheck {
             node.forEach((child) => this.walk(where, key, child, isOutput));
         } else if (typeof node === "string") {
             if (isOutput && OUTPUT_KEY.test(key) && ID.test(node)) this.checkRef(where, "output", node);
+            else if (ITEM_KEY.test(key)) this.checkRef(where, isOutput ? "output" : "input", node);
         } else if (isObject(node) && !isFluidStack(node)) {
             for (const [childKey, child] of Object.entries(node)) {
-                if (childKey === "item" && typeof child === "string") {
+                if (childKey === "id" && typeof child === "string") {
                     this.checkRef(where, isOutput ? "output" : "input", child);
-                } else if (childKey === "id" && typeof child === "string") {
-                    if (isOutput) this.checkRef(where, "output", child);
                 } else if (childKey === "tag" && typeof child === "string") {
                     this.checkRef(where, isOutput ? "output" : "input", `#${child}`);
                 } else if (childKey !== "components") {
@@ -104,13 +106,6 @@ export class PackCheck {
             if (node.type === "minecraft:item" && typeof node.name === "string") this.checkRef(where, "output", node.name);
             if (node.type === "minecraft:tag" && typeof node.name === "string") this.checkRef(where, "output", `#${node.name}`);
             Object.values(node).forEach((child) => this.checkLootTable(where, child));
-        }
-    }
-
-    /** The recipes the game really loaded, mods' own ones included. */
-    checkDump(recipes: DumpedRecipe[]): void {
-        for (const recipe of recipes) {
-            if (recipe.result?.item) this.checkRef(recipe.id, "output", recipe.result.item);
         }
     }
 
@@ -176,12 +171,17 @@ export class PackCheck {
     }
 
     private recipeRecorder(where: string): Record<string, (...args: Json[]) => unknown> {
-        const chain = new Proxy({}, { get: () => () => chain });
         const refs = (value: Json): string[] => {
             if (typeof value === "string") return [value];
             if (typeof value !== "object" || value === null) return [];
             return Object.values(value).flatMap(refs);
         };
+        const chain: unknown = new Proxy({}, {
+            get: (_target, name) => (_filter: Json, replacement: Json) => {
+                if (name === "replaceIngredient") refs(replacement).forEach((ref) => this.checkRef(where, "input", ref));
+                return chain;
+            },
+        });
         const crafted = (outputs: Json, inputs: Json) => {
             refs(outputs).forEach((ref) => this.checkRef(where, "output", ref));
             refs(inputs).forEach((ref) => this.checkRef(where, "input", ref));
