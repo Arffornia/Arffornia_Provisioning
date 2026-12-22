@@ -1,0 +1,202 @@
+{
+    "mods": {
+        "curseforge": [
+            {
+                "displayName": "Applied Energistics 2",
+                "projectId": "223794",
+                "fileId": "6488853"
+            },
+            {
+                "displayName": "GuideME",
+                "projectId": "1173950",
+                "fileId": "6488254"
+            },
+            {
+                "displayName": "FTB Essentials",
+                "projectId": "410811",
+                "fileId": "6179042"
+            },
+            {
+                "displayName": "Architectury API",
+                "projectId": "419699",
+                "fileId": "5786327"
+            },
+            {
+                "displayName": "FTB Chunks",
+                "projectId": "314906",
+                "fileId": "6504893"
+            },
+            {
+                "displayName": "FTB Library",
+                "projectId": "404465",
+                "fileId": "6466106"
+            },
+            {
+                "displayName": "FTB Teams",
+                "projectId": "404468",
+                "fileId": "6119437"
+            },
+            {
+                "displayName": "KubeJS",
+                "projectId": "238086",
+                "fileId": "5810100"
+            },
+            {
+                "displayName": "Rhino",
+                "projectId": "416294",
+                "fileId": "6184623"
+            },
+            {
+                "displayName": "Patchouli",
+                "projectId": "306770",
+                "fileId": "6164617"
+            },
+            {
+                "displayName": "Farmer's Delight",
+                "projectId": "398521",
+                "fileId": "6154807"
+            },
+            {
+                "displayName": "AppleSkin",
+                "projectId": "248787",
+                "fileId": "5586600"
+            },
+            {
+                "displayName": "AE2 JEI Integration",
+                "projectId": "1074338",
+                "fileId": "5748513"
+            },
+            {
+                "displayName": "GeckoLib",
+                "projectId": "388172",
+                "fileId": "6304958"
+            },
+            {
+                "displayName": "Mouse Tweaks",
+                "projectId": "60089",
+                "fileId": "5637846"
+            },
+            {
+                "displayName": "Curios API (Forge/NeoForge)",
+                "projectId": "309927",
+                "fileId": "6529130"
+            },
+            {
+                "displayName": "Mekanism Generators",
+                "projectId": "268566",
+                "fileId": "6486996"
+            },
+            {
+                "displayName": "ModernFix",
+                "projectId": "790626",
+                "fileId": "6548599"
+            },
+            {
+                "displayName": "spark",
+                "projectId": "361579",
+                "fileId": "6225208"
+            },
+            {
+                "displayName": "Mekanism",
+                "projectId": "268560",
+                "fileId": "6486993"
+            },
+            {
+                "displayName": "Jade 🔍",
+                "projectId": "324717",
+                "fileId": "6291517"
+            },
+            {
+                "displayName": "Searchables",
+                "projectId": "858542",
+                "fileId": "5831692"
+            },
+            {
+                "displayName": "Sodium",
+                "projectId": "394468",
+                "fileId": "6382651"
+            },
+            {
+                "displayName": "Clumps",
+                "projectId": "256717",
+                "fileId": "5623731"
+            },
+            {
+                "displayName": "Controlling",
+                "projectId": "250398",
+                "fileId": "6368976"
+            },
+            {
+                "displayName": "Create",
+                "projectId": "328085",
+                "fileId": "6641610"
+            },
+            {
+                "displayName": "FTB XMod Compat",
+                "projectId": "889915",
+                "fileId": "6259292"
+            },
+            {
+                "displayName": "Cucumber Library",
+                "projectId": "272335",
+                "fileId": "6481512"
+            },
+            {
+                "displayName": "FerriteCore ((Neo)Forge)",
+                "projectId": "429235",
+                "fileId": "5850121"
+            },
+            {
+                "displayName": "Just Enough Items (JEI)",
+                "projectId": "238222",
+                "fileId": "6516057"
+            },
+            {
+                "displayName": "ServerCore",
+                "projectId": "550579",
+                "fileId": "6390848"
+            },
+            {
+                "displayName": "Ars Nouveau",
+                "projectId": "401955",
+                "fileId": "6533780"
+            },
+            {
+                "displayName": "Mystical Agriculture",
+                "projectId": "246640",
+                "fileId": "7180808"
+            },
+            {
+                "displayName": "Iris Shaders",
+                "projectId": "455508",
+                "fileId": "6661598"
+            }
+        ],
+        "modrinth": [
+            {
+                "displayName": "WebGUI",
+                "versionId": "Vq4172Jo"
+            },
+            {
+                "displayName": "PlayerEmotes",
+                "versionId": "L2nfs864"
+            }
+        ],
+        "github-releases": [
+            {
+                "displayName": "Arffornia Mod",
+                "owner": "Arffornia",
+                "repoName": "Arffornia_Mods",
+                "tag": "latest",
+                "assetName": "arffornia.jar"
+            },
+            {
+                "displayName": "Arffornia Early Window",
+                "owner": "Arffornia",
+                "repoName": "Arffornia_Mods",
+                "tag": "latest",
+                "assetName": "arffornia-earlywindow.jar"
+            }
+        ]
+    }
+}

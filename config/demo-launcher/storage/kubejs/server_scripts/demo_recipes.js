@@ -1,0 +1,38 @@
+ServerEvents.recipes((event) => {
+  // This line and the decompressions below are copied from the full pack, whose other scripts name absent mods.
+  event.remove({ id: "mekanism:compat/ae2/certus_quartz_dust_to_silicon" });
+
+  // Mystical Agriculture gives these through tags that no mod of the demo fills: crafted, they give nothing.
+  const emptyEssenceRecipes = [
+    "common/aluminum_ingot",
+    "common/constantan_ingot",
+    "common/electrum_ingot",
+    "common/graphite_ingot",
+    "common/invar_ingot",
+    "common/iridium_ingot",
+    "common/nickel_ingot",
+    "common/niter",
+    "common/platinum_ingot",
+    "common/rubber",
+    "common/saltpeter",
+    "common/silver_ingot",
+    "gems/apatite",
+    "gems/peridot",
+    "gems/ruby",
+    "gems/sapphire",
+  ];
+  emptyEssenceRecipes.forEach((name) => {
+    event.remove({ id: `mysticalagriculture:essence/${name}` });
+  });
+
+  const decompressions = [
+    ["minecraft:quartz_block", "minecraft:quartz"],
+    ["minecraft:amethyst_block", "minecraft:amethyst_shard"],
+    ["minecraft:clay", "minecraft:clay_ball"],
+    ["minecraft:glowstone", "minecraft:glowstone_dust"],
+    ["minecraft:honeycomb_block", "minecraft:honeycomb"],
+  ];
+  decompressions.forEach(([block, item]) => {
+    event.shapeless(Item.of(item, 4), [block]);
+  });
+});

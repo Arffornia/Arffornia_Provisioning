@@ -1,0 +1,125 @@
+{
+  "generatedAt": "2026-12-22T08:24:45.491Z",
+  "files": [
+    {
+      "path": "config/arffornia-common.toml",
+      "hash": "7e99c9b9533e83c7bce7be47103e3327fa28bc8f",
+      "override": true
+    },
+    {
+      "path": "config/arffornia-server.toml",
+      "hash": "03c4f3ac5d424e95083b4cc3f60c7b24d14f1ccc",
+      "override": true
+    },
+    {
+      "path": "config/bfcrmod-common.toml",
+      "hash": "52dccaa3aa52f6f8fb6f2f5b0bbb15492fbc3ca1",
+      "override": true
+    },
+    {
+      "path": "config/ftbchunks-world.snbt",
+      "hash": "16a360bb5308bf1b700499a1df5542fab226c255",
+      "override": true
+    },
+    {
+      "path": "config/luckperms/db-export.json.gz",
+      "hash": "f4c9937776163feb53c15b79ad36f7ffdc77a496",
+      "override": true
+    },
+    {
+      "path": "config/luckperms/luckperms.conf",
+      "hash": "ff24a83b7453906a78a2d574903f4148fc98389b",
+      "override": true
+    },
+    {
+      "path": "config/neoforwarding-server.toml",
+      "hash": "9be1fd0e0f88e7a48bc3a624022a1156b5cbbefa",
+      "override": true
+    },
+    {
+      "path": "defaultconfigs/ftbchunks/client-config.snbt",
+      "hash": "7b0af25f8dbfaaa8ae37b312a5b787c8f2134f65",
+      "override": true
+    },
+    {
+      "path": "defaultconfigs/ftbessentials-server.snbt",
+      "hash": "bdcde9010afcd0802b06b4b781a9d63efcd0efbd",
+      "override": true
+    },
+    {
+      "path": "defaultconfigs/ftblibrary/ftblibrary-client.snbt",
+      "hash": "a8b3e358ec5d908edd730340091ced04a3373edb",
+      "override": true
+    },
+    {
+      "path": "defaultconfigs/ftbxmodcompat/ftbxmodcompat.snbt",
+      "hash": "21b37eb5e59104ea64b232af7be92ef00b9fc4cc",
+      "override": true
+    },
+    {
+      "path": "kubejs/assets/playeremotes/lang/en_us.json",
+      "hash": "2d00abe6287fdb6b81225eb5c9c92868f2f7659d",
+      "override": true
+    },
+    {
+      "path": "kubejs/assets/playeremotes/lang/fr_fr.json",
+      "hash": "b9042545a38fd1306fec59730334aaf09c2cf65d",
+      "override": true
+    },
+    {
+      "path": "kubejs/config/client.json",
+      "hash": "29c33ee0eee9a8e310c8b1fd2f1ce49bc7160860",
+      "override": true
+    },
+    {
+      "path": "kubejs/config/common.json",
+      "hash": "72bc0862d970e44dd5075bef3e74110f69d65a7d",
+      "override": true
+    },
+    {
+      "path": "kubejs/config/web_server.json",
+      "hash": "4ec2efe235a9c6febaff5bdfdb0078a569ba5de7",
+      "override": true
+    },
+    {
+      "path": "kubejs/data/ars_nouveau/tags/item/ritual_loot_blacklist.json",
+      "hash": "26c612bfdcc2703dc5aad04012567347d5369c20",
+      "override": true
+    },
+    {
+      "path": "kubejs/data/ars_nouveau/tags/item/ritual_trade_blacklist.json",
+      "hash": "26c612bfdcc2703dc5aad04012567347d5369c20",
+      "override": true
+    },
+    {
+      "path": "kubejs/data/mekanism/tags/block/cardboard_blacklist.json",
+      "hash": "4d81e994accc8bf18949748deefc86fcff2c4959",
+      "override": true
+    },
+    {
+      "path": "kubejs/server_scripts/02_mod_specific/14_ae2_cables.js",
+      "hash": "6054b31eb8cd1231d4848af6e8c1e0463d363358",
+      "override": true
+    },
+    {
+      "path": "kubejs/server_scripts/02_mod_specific/15_ftb_colors.js",
+      "hash": "09c8fcff96b97e2c361750356c22134d839b7fd2",
+      "override": true
+    },
+    {
+      "path": "kubejs/server_scripts/demo_recipes.js",
+      "hash": "55e53cd9e3532a06cc7bf498967d5ff2346c688b",
+      "override": true
+    },
+    {
+      "path": "kubejs/server_scripts/tutorial_gate.js",
+      "hash": "94514b0433da7b791072d4ed3b9a82954572b3bc",
+      "override": true
+    },
+    {
+      "path": "ops.json",
+      "hash": "5b6b4983ee8a13687313731b41712fe96818fa58",
+      "override": true
+    }
+  ]
+}
