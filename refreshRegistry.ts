@@ -21,13 +21,26 @@ function modsToml(jar: string): string {
 }
 
 const modsDir = path.join(serverDir, 'mods');
-const mods = fs.readdirSync(modsDir).filter((name) => name.endsWith('.jar'))
+const jars = fs.readdirSync(modsDir).filter((name) => name.endsWith('.jar'));
+const readConfig = (file: string) => JSON.parse(fs.readFileSync(path.join(__dirname, 'config', kind, file), 'utf-8'));
+const modList = readConfig('modList.json') as ModList;
+const lock = readConfig('modList.lock.json') as { files: Record<string, { path: string }> };
+const expected = [
+    ...Object.values(lock.files).map((file) => path.basename(file.path)),
+    ...(modList.mods['github-releases'] ?? []).map((mod) => mod.assetName as string),
+];
+const differing = [...jars.filter((jar) => !expected.includes(jar)), ...expected.filter((jar) => !jars.includes(jar))];
+if (differing.length > 0) {
+    console.error(`The server did not run the mods of config/${kind}: ${differing.join(', ')}`);
+    process.exit(1);
+}
+const mods = jars
     .flatMap((jar) => modIds(modsToml(path.join(modsDir, jar))));
-const modList = JSON.parse(fs.readFileSync(path.join(__dirname, 'config', kind, 'modList.json'), 'utf-8')) as ModList;
 const registry = buildRegistry(dumpDir, modList, mods);
 
 const check = new PackCheck(registry);
-check.checkDump(readJsonLines(path.join(dumpDir, 'recipes.jsonl')));
+const recipes = readJsonLines<{ id: string; json?: unknown }>(path.join(dumpDir, 'recipes.jsonl'));
+check.checkDump(recipes);
 missingItemsInLog(fs.readFileSync(logFile, 'utf-8')).forEach((ref) => check.problems.push({ where: 'server log', kind: 'output', ref }));
 const knownFile = path.join(__dirname, 'packs', `${pack}.known.json`);
 const known = fs.existsSync(knownFile) ? JSON.parse(fs.readFileSync(knownFile, 'utf-8')) as Problem[] : [];
@@ -38,4 +51,5 @@ if (unknown.length > 0) {
     process.exit(1);
 }
 writeRegistry(__dirname, pack, registry);
-console.log(`${pack}: ${registry.mods.length} mods, ${registry.items.length} items, ${registry.itemTags.length} item tags`);
+console.log(`${pack}: ${registry.mods.length} mods, ${registry.items.length} items, ${registry.itemTags.length} item tags. ` +
+    `${recipes.length} recipes, ${recipes.filter(({ json }) => !json).length} of them not checked: the dump has no data for them.`);

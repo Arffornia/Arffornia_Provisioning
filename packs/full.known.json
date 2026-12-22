@@ -75,7 +75,7 @@
         "where": "occultism:miner/ores/iridium_ore",
         "kind": "output",
         "ref": "#c:ores/iridium",
-        "why": "The mod makes this material only when another mod brings it; none does, so the recipe gives nothing."
+        "why": "No mod brings iridium ore. Read in the mod code: the miner then hands out a renamed barrier block instead. To fix in the full pack."
     },
     {
         "where": "advanced_ae:quantum_infusion",

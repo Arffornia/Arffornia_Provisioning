@@ -67,6 +67,10 @@ describe("PackCheck on recipe files", () => {
         expect(refs(recipe({ type: "create:mixing", results: [{ id: "minecraft:lava", amount: 1000 }] }))).toEqual([]);
     });
 
+    it("accepts the colour type of an Ars Nouveau tome, which is not an item", () => {
+        expect(refs(recipe({ type: "ars_nouveau:caster_tome", color: { id: "ars_nouveau:constant", r: 1 } }))).toEqual([]);
+    });
+
     it("skips a recipe whose mod condition does not hold", () => {
         expect(refs(recipe({
             "neoforge:conditions": [{ type: "neoforge:mod_loaded", modid: "railcraft" }],

@@ -11,7 +11,7 @@ type Json = unknown;
 type JsonObject = Record<string, Json>;
 
 const OUTPUT_KEY = /result|output|secondar|tertiary/i;
-const NOT_AN_ITEM_KEY = /fluid|chemical|chance|catalyst|target|adjacent|entity|enchantment|^predicate|sound|conditions$/i;
+const NOT_AN_ITEM_KEY = /fluid|chemical|chance|catalyst|target|adjacent|entity|enchantment|^predicate|sound|^color$|conditions$/i;
 const ID = /^[a-z0-9_.-]+:[a-z0-9_./-]+$/;
 
 /** Keys that hold an item id as a plain string. */
