@@ -46,7 +46,7 @@ jobs:
             echo "Only generatedAt changed, nothing to commit"
             exit 0
           fi
-          git add config/proxy/index.json config/server/index.json config/launcher/index.json config/launcher/modList.lock.json config/server/modList.lock.json
+          git add config/*/index.json config/*/modList.lock.json
           git commit -m "🔃 Update indexes"
           git pull --rebase
           git push

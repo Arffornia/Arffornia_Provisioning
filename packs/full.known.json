@@ -1,0 +1,32 @@
+[
+    {
+        "where": "kubejs/data/create/recipe/crushing/asurine_recycling.json",
+        "kind": "output",
+        "ref": "ftbmaterials:zinc_nugget",
+        "why": "FTB Materials is not in the pack, so recycling asurine gives nothing."
+    },
+    {
+        "where": "kubejs/server_scripts/02_mod_specific/06_integrated_dynamics.js",
+        "kind": "output",
+        "ref": "jaopca:dusts.aluminum",
+        "why": "JAOPCA makes no aluminum dust, so this recipe does not load."
+    },
+    {
+        "where": "kubejs/server_scripts/02_mod_specific/09_thaumon.js",
+        "kind": "input",
+        "ref": "thaumon:polished_ancient_stone",
+        "why": "Thaumon is not in the pack; the script changes a recipe that does not exist."
+    },
+    {
+        "where": "world/ftbessentials/data.snbt",
+        "kind": "output",
+        "ref": "mekanism:elite_logistical_cable",
+        "why": "Wrong name in the kits: the item is mekanism:elite_logistical_transporter. The kit gives nothing for it."
+    },
+    {
+        "where": "world/ftbessentials/data.snbt",
+        "kind": "output",
+        "ref": "mekanism:elite_mechanical_cable",
+        "why": "Wrong name in the kits: the item is mekanism:elite_mechanical_pipe. The kit gives nothing for it."
+    }
+]
