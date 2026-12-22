@@ -1,5 +1,6 @@
 import * as fs from "fs";
 import * as path from "path";
+import { listProfiles, profileKind } from "../src/packProfile";
 
 // The Arffornia mod reads secrets only from arffornia-server.toml, which it registers on dedicated servers only.
 // These tests keep secrets out of anything shipped to players (launcher) and out of the shared COMMON file.
@@ -18,8 +19,10 @@ function listFiles(dir: string): string[] {
     });
 }
 
-describe("Arffornia mod config templates", () => {
-    it.each(["server", "launcher"])("%s arffornia-common.toml holds no secrets", (kind) => {
+const PACKS = [["server", "launcher"], ...listProfiles(configRoot).map((p) => [profileKind(p, "server"), profileKind(p, "launcher")])];
+
+describe.each(PACKS)("Arffornia mod config templates of %s and %s", (serverKind, launcherKind) => {
+    it.each([serverKind, launcherKind])("%s arffornia-common.toml holds no secrets", (kind) => {
         const common = read(kind, "arffornia-common.toml");
 
         expect(common).toMatch(/baseUrl\s*=\s*"(https:\/\/|\$\{CFG_API_BASE_URL\})/);
@@ -28,16 +31,16 @@ describe("Arffornia mod config templates", () => {
     });
 
     it("the launcher never ships arffornia-server.toml", () => {
-        const launcherFiles = listFiles(path.join(configRoot, "launcher", "storage"));
+        const launcherFiles = listFiles(path.join(configRoot, launcherKind, "storage"));
         expect(launcherFiles.some((file) => file.endsWith("arffornia-server.toml"))).toBe(false);
 
-        const index = JSON.parse(fs.readFileSync(path.join(configRoot, "launcher", "index.json"), "utf8"));
+        const index = JSON.parse(fs.readFileSync(path.join(configRoot, launcherKind, "index.json"), "utf8"));
         const paths: string[] = index.files.map((entry: { path: string }) => entry.path);
         expect(paths).not.toContain("config/arffornia-server.toml");
     });
 
     it("the server arffornia-server.toml uses placeholders, never literal secrets", () => {
-        const server = read("server", "arffornia-server.toml");
+        const server = read(serverKind, "arffornia-server.toml");
 
         for (const key of ["clientId", "clientSecret"]) {
             const match = server.match(new RegExp(`^\\s*${key}\\s*=\\s*"([^"]*)"`, "m"));
@@ -47,7 +50,7 @@ describe("Arffornia mod config templates", () => {
     });
 
     it("the server index lists both mod config files", () => {
-        const index = JSON.parse(fs.readFileSync(path.join(configRoot, "server", "index.json"), "utf8"));
+        const index = JSON.parse(fs.readFileSync(path.join(configRoot, serverKind, "index.json"), "utf8"));
         const paths: string[] = index.files.map((entry: { path: string }) => entry.path);
 
         expect(paths).toEqual(expect.arrayContaining(["config/arffornia-common.toml", "config/arffornia-server.toml"]));

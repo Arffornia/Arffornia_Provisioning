@@ -1,12 +1,15 @@
 import * as crypto from "crypto";
 import * as fs from "fs";
 import * as path from "path";
+import { listProfiles, profileKind, SIDES } from "../src/packProfile";
 
 // Offline consistency checks of config/** — run on every PR so a broken mod list or a stale
 // index never reaches main (main is live for every player and server).
 
 const CONFIG_DIR = path.join(__dirname, "..", "config");
-const KINDS = ["server", "proxy", "launcher"] as const;
+const PROFILES = listProfiles(CONFIG_DIR);
+const PACK_KINDS = ["server", "launcher", ...PROFILES.flatMap((profile) => SIDES.map((side) => profileKind(profile, side)))];
+const KINDS = ["proxy", ...PACK_KINDS];
 
 /**
  * Mods that are deliberately installed on the server but not in the player launcher.
@@ -150,21 +153,17 @@ describe.each(KINDS)("config/%s", (kind) => {
     });
 });
 
-describe("server and launcher", () => {
-    const server = readJson<ModList>("server", "modList.json");
-    const launcher = readJson<ModList>("launcher", "modList.json");
+describe.each([
+    ["server", "launcher"],
+    ...PROFILES.map((profile) => [profileKind(profile, "server"), profileKind(profile, "launcher")]),
+])("%s and %s", (serverKind, launcherKind) => {
+    const server = readJson<ModList>(serverKind, "modList.json");
+    const launcher = readJson<ModList>(launcherKind, "modList.json");
 
     it("every server mod is in the launcher, except the declared server-only mods", () => {
         const launcherKeys = new Set(modKeys(launcher));
         const missing = modKeys(server).filter(k => !launcherKeys.has(k) && !SERVER_ONLY.has(k));
         expect(missing).toEqual([]);
-    });
-
-    it("the server-only allowlist has no stale entries", () => {
-        const serverKeys = new Set(modKeys(server));
-        const launcherKeys = new Set(modKeys(launcher));
-        const stale = [...SERVER_ONLY.keys()].filter(k => !serverKeys.has(k) || launcherKeys.has(k));
-        expect(stale).toEqual([]);
     });
 
     it("shared CurseForge mods use the same file on server and launcher", () => {
@@ -176,9 +175,16 @@ describe("server and launcher", () => {
     });
 });
 
+it("the server-only allowlist has no stale entries", () => {
+    const serverKeys = new Set(modKeys(readJson<ModList>("server", "modList.json")));
+    const launcherKeys = new Set(modKeys(readJson<ModList>("launcher", "modList.json")));
+    const stale = [...SERVER_ONLY.keys()].filter(k => !serverKeys.has(k) || launcherKeys.has(k));
+    expect(stale).toEqual([]);
+});
+
 // CurseForge's proxy refuses GitHub runners, so the bot cannot resolve new mods: the lock must be
 // regenerated (`make locks`) in the PR that changes a mod list.
-describe.each(["launcher", "server"] as const)("config/%s/modList.lock.json", (kind) => {
+describe.each(PACK_KINDS)("config/%s/modList.lock.json", (kind) => {
     const modList = readJson<ModList>(kind, "modList.json");
     const lock = readJson<{ schema: number; files: Record<string, unknown> }>(kind, "modList.lock.json");
     const wanted = [
