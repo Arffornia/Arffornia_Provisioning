@@ -1,0 +1,257 @@
+{
+  "schema": 1,
+  "files": {
+    "curseforge:1074338:5748513": {
+      "path": "mods/ae2jeiintegration-1.2.0.jar",
+      "url": "https://edge.forgecdn.net/files/5748/513/ae2jeiintegration-1.2.0.jar",
+      "hashType": "sha1",
+      "hash": "69bfbeca11c604a5da3be548ae582d5afbdc3d17",
+      "size": 101280
+    },
+    "curseforge:1173950:6488254": {
+      "path": "mods/guideme-21.1.9.jar",
+      "url": "https://edge.forgecdn.net/files/6488/254/guideme-21.1.9.jar",
+      "hashType": "sha1",
+      "hash": "7a50b822de6519a796e25d79201c865cfc6b8e3d",
+      "size": 9296562
+    },
+    "curseforge:223794:6488853": {
+      "path": "mods/appliedenergistics2-19.2.10.jar",
+      "url": "https://edge.forgecdn.net/files/6488/853/appliedenergistics2-19.2.10.jar",
+      "hashType": "sha1",
+      "hash": "9a395ab19190a6ab1c18d84b79c9fa9cab55423a",
+      "size": 8215156
+    },
+    "curseforge:238086:5810100": {
+      "path": "mods/kubejs-neoforge-2101.7.1-build.181.jar",
+      "url": "https://edge.forgecdn.net/files/5810/100/kubejs-neoforge-2101.7.1-build.181.jar",
+      "hashType": "sha1",
+      "hash": "be525f7d4d8d71a18b07718352035b3e59e50ebd",
+      "size": 1913809
+    },
+    "curseforge:238222:6516057": {
+      "path": "mods/jei-1.21.1-neoforge-19.21.1.304.jar",
+      "url": "https://edge.forgecdn.net/files/6516/57/jei-1.21.1-neoforge-19.21.1.304.jar",
+      "hashType": "sha1",
+      "hash": "e4104cf08ba6defb359fd0782e63f4a1605fc8a3",
+      "size": 1444540
+    },
+    "curseforge:246640:7180808": {
+      "path": "mods/MysticalAgriculture-1.21.1-8.0.20.jar",
+      "url": "https://edge.forgecdn.net/files/7180/808/MysticalAgriculture-1.21.1-8.0.20.jar",
+      "hashType": "sha1",
+      "hash": "e8e554af113970624001bd2bad1c154d09a44a9c",
+      "size": 2315363
+    },
+    "curseforge:248787:5586600": {
+      "path": "mods/appleskin-neoforge-mc1.21-3.0.5.jar",
+      "url": "https://edge.forgecdn.net/files/5586/600/appleskin-neoforge-mc1.21-3.0.5.jar",
+      "hashType": "sha1",
+      "hash": "057b483076431549ca8257095e498e42321abb60",
+      "size": 57725
+    },
+    "curseforge:250398:6368976": {
+      "path": "mods/Controlling-neoforge-1.21.1-19.0.5.jar",
+      "url": "https://edge.forgecdn.net/files/6368/976/Controlling-neoforge-1.21.1-19.0.5.jar",
+      "hashType": "sha1",
+      "hash": "8a34424fc1428778be2fdbfa4da67b21b70bcbfe",
+      "size": 77555
+    },
+    "curseforge:256717:5623731": {
+      "path": "mods/Clumps-neoforge-1.21.1-19.0.0.1.jar",
+      "url": "https://edge.forgecdn.net/files/5623/731/Clumps-neoforge-1.21.1-19.0.0.1.jar",
+      "hashType": "sha1",
+      "hash": "fa2576297c7bd12b28aa7070e8141792bd66da4c",
+      "size": 18382
+    },
+    "curseforge:268560:6486993": {
+      "path": "mods/Mekanism-1.21.1-10.7.14.79.jar",
+      "url": "https://edge.forgecdn.net/files/6486/993/Mekanism-1.21.1-10.7.14.79.jar",
+      "hashType": "sha1",
+      "hash": "dcde0b00a50cb9f9965f6f619700347f4c6a2321",
+      "size": 11868610
+    },
+    "curseforge:268566:6486996": {
+      "path": "mods/MekanismGenerators-1.21.1-10.7.14.79.jar",
+      "url": "https://edge.forgecdn.net/files/6486/996/MekanismGenerators-1.21.1-10.7.14.79.jar",
+      "hashType": "sha1",
+      "hash": "8edbae593270f50ff216f23d94c004d270cfa7f8",
+      "size": 1103294
+    },
+    "curseforge:272335:6481512": {
+      "path": "mods/Cucumber-1.21.1-8.0.12.jar",
+      "url": "https://edge.forgecdn.net/files/6481/512/Cucumber-1.21.1-8.0.12.jar",
+      "hashType": "sha1",
+      "hash": "17e9e2add4523942c9d7d2f834d5774b723e9cbf",
+      "size": 259863
+    },
+    "curseforge:306770:6164617": {
+      "path": "mods/Patchouli-1.21-88-NEOFORGE.jar",
+      "url": "https://edge.forgecdn.net/files/6164/617/Patchouli-1.21-88-NEOFORGE.jar",
+      "hashType": "sha1",
+      "hash": "cf0f16567d22588eaa75415bb5a5d1d91d414a42",
+      "size": 646317
+    },
+    "curseforge:309927:6529130": {
+      "path": "mods/curios-neoforge-9.5.1+1.21.1.jar",
+      "url": "https://edge.forgecdn.net/files/6529/130/curios-neoforge-9.5.1%2b1.21.1.jar",
+      "hashType": "sha1",
+      "hash": "418fcd42e3a7844c9bdc71c9b6401fdb3894e0c4",
+      "size": 410690
+    },
+    "curseforge:314906:6504893": {
+      "path": "mods/ftb-chunks-neoforge-2101.1.9.jar",
+      "url": "https://edge.forgecdn.net/files/6504/893/ftb-chunks-neoforge-2101.1.9.jar",
+      "hashType": "sha1",
+      "hash": "c597e5c2268c61c08d637ac110e5bb2dc6d7201b",
+      "size": 1083814
+    },
+    "curseforge:324717:6291517": {
+      "path": "mods/Jade-1.21.1-NeoForge-15.10.0.jar",
+      "url": "https://edge.forgecdn.net/files/6291/517/Jade-1.21.1-NeoForge-15.10.0.jar",
+      "hashType": "sha1",
+      "hash": "ff2c8667634f4414ca5061c54962262f0c8ee3fe",
+      "size": 726119
+    },
+    "curseforge:328085:6641610": {
+      "path": "mods/create-1.21.1-6.0.6.jar",
+      "url": "https://edge.forgecdn.net/files/6641/610/create-1.21.1-6.0.6.jar",
+      "hashType": "sha1",
+      "hash": "07453cffbd20bdc5acc8ea7afb472bf55538958b",
+      "size": 18599196
+    },
+    "curseforge:361579:6225208": {
+      "path": "mods/spark-1.10.124-neoforge.jar",
+      "url": "https://edge.forgecdn.net/files/6225/208/spark-1.10.124-neoforge.jar",
+      "hashType": "sha1",
+      "hash": "9430cc2ab64ff89d698be593769fb9f9ee4efae6",
+      "size": 3642581
+    },
+    "curseforge:388172:6304958": {
+      "path": "mods/geckolib-neoforge-1.21.1-4.7.5.1.jar",
+      "url": "https://edge.forgecdn.net/files/6304/958/geckolib-neoforge-1.21.1-4.7.5.1.jar",
+      "hashType": "sha1",
+      "hash": "d7e93af8a9b097ef8da7244bb33e9c40a2ca83f6",
+      "size": 592730
+    },
+    "curseforge:394468:6382651": {
+      "path": "mods/sodium-neoforge-0.6.13+mc1.21.1.jar",
+      "url": "https://edge.forgecdn.net/files/6382/651/sodium-neoforge-0.6.13%2bmc1.21.1.jar",
+      "hashType": "sha1",
+      "hash": "38af70fa4dc4b2aaac636e92fdba3bedd5a025e1",
+      "size": 1162994
+    },
+    "curseforge:398521:6154807": {
+      "path": "mods/FarmersDelight-1.21.1-1.2.7.jar",
+      "url": "https://edge.forgecdn.net/files/6154/807/FarmersDelight-1.21.1-1.2.7.jar",
+      "hashType": "sha1",
+      "hash": "26c017b7900e3c97a58e58e4ec6a98b0ae74778d",
+      "size": 2938190
+    },
+    "curseforge:401955:6533780": {
+      "path": "mods/ars_nouveau-1.21.1-5.8.3-all.jar",
+      "url": "https://edge.forgecdn.net/files/6533/780/ars_nouveau-1.21.1-5.8.3-all.jar",
+      "hashType": "sha1",
+      "hash": "f986e0d69f10f21f2aaa806cd7a9d09da702e58e",
+      "size": 19794256
+    },
+    "curseforge:404465:6466106": {
+      "path": "mods/ftb-library-neoforge-2101.1.13.jar",
+      "url": "https://edge.forgecdn.net/files/6466/106/ftb-library-neoforge-2101.1.13.jar",
+      "hashType": "sha1",
+      "hash": "8e97cffb520971410c9e007a17deaf1ccad831ca",
+      "size": 885218
+    },
+    "curseforge:404468:6119437": {
+      "path": "mods/ftb-teams-neoforge-2101.1.2.jar",
+      "url": "https://edge.forgecdn.net/files/6119/437/ftb-teams-neoforge-2101.1.2.jar",
+      "hashType": "sha1",
+      "hash": "e9431f3b475359cb487e2f308a363844fee74da4",
+      "size": 248301
+    },
+    "curseforge:410811:6179042": {
+      "path": "mods/ftb-essentials-neoforge-2101.1.6.jar",
+      "url": "https://edge.forgecdn.net/files/6179/42/ftb-essentials-neoforge-2101.1.6.jar",
+      "hashType": "sha1",
+      "hash": "c639625861cfb585a2897771e605b325f2e0addf",
+      "size": 195165
+    },
+    "curseforge:416294:6184623": {
+      "path": "mods/rhino-2101.2.7-build.74.jar",
+      "url": "https://edge.forgecdn.net/files/6184/623/rhino-2101.2.7-build.74.jar",
+      "hashType": "sha1",
+      "hash": "385b95ab5fb177dfa4f2868ef7b88a2d766bffeb",
+      "size": 874323
+    },
+    "curseforge:419699:5786327": {
+      "path": "mods/architectury-13.0.8-neoforge.jar",
+      "url": "https://edge.forgecdn.net/files/5786/327/architectury-13.0.8-neoforge.jar",
+      "hashType": "sha1",
+      "hash": "6ca11d3cc136bf69bb8f4d56982481eb85b5100b",
+      "size": 584004
+    },
+    "curseforge:429235:5850121": {
+      "path": "mods/ferritecore-7.0.2-neoforge.jar",
+      "url": "https://edge.forgecdn.net/files/5850/121/ferritecore-7.0.2-neoforge.jar",
+      "hashType": "sha1",
+      "hash": "7279fc52c32a033acc2864a9bcb018b2e04bbd03",
+      "size": 118911
+    },
+    "curseforge:455508:6661598": {
+      "path": "mods/iris-neoforge-1.8.12+mc1.21.1.jar",
+      "url": "https://edge.forgecdn.net/files/6661/598/iris-neoforge-1.8.12%2bmc1.21.1.jar",
+      "hashType": "sha1",
+      "hash": "a3e6355915c7d3b2bc392724795113e51d289378",
+      "size": 2438548
+    },
+    "curseforge:550579:6390848": {
+      "path": "mods/servercore-neoforge-1.5.10+1.21.1.jar",
+      "url": "https://edge.forgecdn.net/files/6390/848/servercore-neoforge-1.5.10%2b1.21.1.jar",
+      "hashType": "sha1",
+      "hash": "4524cd40cfa5019d8b5fbcb628b1616031838a0c",
+      "size": 1429522
+    },
+    "curseforge:60089:5637846": {
+      "path": "mods/MouseTweaks-neoforge-mc1.21-2.26.1.jar",
+      "url": "https://edge.forgecdn.net/files/5637/846/MouseTweaks-neoforge-mc1.21-2.26.1.jar",
+      "hashType": "sha1",
+      "hash": "6dae57f4f50f7808d2ed9a18f6cd1c0d4640c6bc",
+      "size": 73938
+    },
+    "curseforge:790626:6548599": {
+      "path": "mods/modernfix-neoforge-5.23.0+mc1.21.1.jar",
+      "url": "https://edge.forgecdn.net/files/6548/599/modernfix-neoforge-5.23.0%2bmc1.21.1.jar",
+      "hashType": "sha1",
+      "hash": "06312e2e28fa1b31f131855cdde74c7055f750d9",
+      "size": 546615
+    },
+    "curseforge:858542:5831692": {
+      "path": "mods/Searchables-neoforge-1.21.1-1.0.2.jar",
+      "url": "https://edge.forgecdn.net/files/5831/692/Searchables-neoforge-1.21.1-1.0.2.jar",
+      "hashType": "sha1",
+      "hash": "5b8a0b43a474c066371b2e16f9bfb88622552a74",
+      "size": 77326
+    },
+    "curseforge:889915:6259292": {
+      "path": "mods/ftb-xmod-compat-neoforge-21.1.3.jar",
+      "url": "https://edge.forgecdn.net/files/6259/292/ftb-xmod-compat-neoforge-21.1.3.jar",
+      "hashType": "sha1",
+      "hash": "b644b8fc158feaf725375aa6d10a38a5475f1b84",
+      "size": 130759
+    },
+    "modrinth:L2nfs864": {
+      "path": "mods/playeremotes-neoforge-2.0.3+1.21.1.jar",
+      "url": "https://cdn.modrinth.com/data/TfUCUpDy/versions/L2nfs864/playeremotes-neoforge-2.0.3%2B1.21.1.jar",
+      "hashType": "sha1",
+      "hash": "40b3ddff1a2c5b50fcc8d5b733978935ab2457cb",
+      "size": 454915
+    },
+    "modrinth:Vq4172Jo": {
+      "path": "mods/webgui-neoforge-2.0.0+mc1.21.1.jar",
+      "url": "https://cdn.modrinth.com/data/tDw1xQja/versions/Vq4172Jo/webgui-neoforge-2.0.0%2Bmc1.21.1.jar",
+      "hashType": "sha1",
+      "hash": "415479a12c8a541f3cb7604bc29d9aefc811fd22",
+      "size": 518995
+    }
+  }
+}

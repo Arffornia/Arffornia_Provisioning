@@ -1,0 +1,113 @@
+{
+    "schema": 1,
+    "about": "The private demo pack: Create, AE2, Ars Nouveau, Farmer's Delight and the Arffornia mod, plus Mekanism and Mystical Agriculture for the milestones that use them (docs slice-2026-12.json). It is cut out of the full pack, so versions follow config/server and config/launcher. Of the full pack's recipe scripts only the cable and dye ones are taken: the others, and its data files for Create, turn Create outputs into items of mods the demo does not have.",
+    "mods": {
+        "both": [
+            "Arffornia Mod",
+            "Create",
+            "Applied Energistics 2",
+            "GuideME",
+            "AE2 JEI Integration",
+            "Ars Nouveau",
+            "Farmer's Delight",
+            "Mekanism",
+            "Mekanism Generators",
+            "Mystical Agriculture",
+            "Cucumber Library",
+            "Curios API (Forge/NeoForge)",
+            "GeckoLib",
+            "Patchouli",
+            "KubeJS",
+            "Rhino",
+            "Architectury API",
+            "FTB Library",
+            "FTB Teams",
+            "FTB Chunks",
+            "FTB Essentials",
+            "FTB XMod Compat",
+            "Just Enough Items (JEI)",
+            "Jade 🔍",
+            "AppleSkin",
+            "Controlling",
+            "Searchables",
+            "PlayerEmotes",
+            "Clumps",
+            "FerriteCore ((Neo)Forge)",
+            "ModernFix",
+            "ServerCore",
+            "spark"
+        ],
+        "server": [
+            "LuckPerms",
+            "NeoForwarding",
+            "Better Forge Chat Reborn",
+            "Prometheus Exporter"
+        ],
+        "launcher": [
+            "Arffornia Early Window",
+            "WebGUI",
+            "Sodium",
+            "Iris Shaders",
+            "Mouse Tweaks"
+        ]
+    },
+    "files": {
+        "both": [
+            "config/ftbchunks-world.snbt",
+            "config/arffornia-common.toml",
+            "defaultconfigs/ftbchunks/",
+            "defaultconfigs/ftbessentials-server.snbt",
+            "defaultconfigs/ftblibrary/",
+            "defaultconfigs/ftbxmodcompat/",
+            "kubejs/config/",
+            "kubejs/assets/playeremotes/",
+            "kubejs/data/mekanism/tags/block/cardboard_blacklist.json",
+            "kubejs/server_scripts/02_mod_specific/14_ae2_cables.js",
+            "kubejs/server_scripts/02_mod_specific/15_ftb_colors.js",
+            "kubejs/server_scripts/tutorial_gate.js"
+        ],
+        "server": [
+            "config/arffornia-server.toml",
+            "config/bfcrmod-common.toml",
+            "config/luckperms/",
+            "config/neoforwarding-server.toml",
+            "ops.json"
+        ],
+        "launcher": [
+            "config/fml.toml",
+            "config/webgui/"
+        ]
+    },
+    "patches": [
+        {
+            "file": "config/luckperms/luckperms.conf",
+            "from": "storage-method = \"postgresql\"",
+            "to": "storage-method = \"h2\"",
+            "why": "The demo keeps its own ranks: with the database of the full pack, a change made here would reach production."
+        },
+        {
+            "file": "config/luckperms/luckperms.conf",
+            "from": "address = \"postgres-cluster.postgres.svc.cluster.local\"",
+            "to": "address = \"localhost\"",
+            "why": "Not used by h2; a storage method set by the environment must not find production either."
+        },
+        {
+            "file": "kubejs/server_scripts/tutorial_gate.js",
+            "from": "server.isDedicatedServer()",
+            "to": "server.isDedicated()",
+            "why": "KubeJS renames this method, so the script stopped here and the tutorial gate was never placed at spawn."
+        },
+        {
+            "file": "config/ftbchunks-world.snbt",
+            "from": "pvp_mode: \"always\"",
+            "to": "pvp_mode: \"never\"",
+            "why": "No player combat inside a claimed base."
+        },
+        {
+            "file": "kubejs/data/mekanism/tags/block/cardboard_blacklist.json",
+            "from": "\"minecraft:vault\",\"#waystones:waystones\"",
+            "to": "\"minecraft:vault\"",
+            "why": "Waystones is not in the demo, and a missing tag would drop the whole list."
+        }
+    ]
+}
