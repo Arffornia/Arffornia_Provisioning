@@ -1,7 +1,7 @@
 {
     "schema": 1,
     "packs": {
-        "production": "launcher",
+        "production": "demo-launcher",
         "staging": "launcher",
         "slot": "launcher"
     }
