@@ -75,7 +75,8 @@
         ],
         "launcher": [
             "config/fml.toml",
-            "config/webgui/"
+            "config/webgui/",
+            "servers.dat"
         ]
     },
     "patches": [
