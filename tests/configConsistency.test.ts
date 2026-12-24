@@ -200,3 +200,23 @@ describe.each(PACK_KINDS)("config/%s/modList.lock.json", (kind) => {
         expect(Object.keys(lock.files).filter(key => !wanted.includes(key))).toEqual([]);
     });
 });
+
+// The launcher installs nothing when this file is wrong, so a typo here stops every player.
+describe("config/packs.json", () => {
+    const { schema, packs } = readJson<{ schema: number; packs: Record<string, string> }>("packs.json");
+    const launcherKinds = PACK_KINDS.filter(kind => kind.endsWith("launcher"));
+
+    it("has the schema and the environments the launcher knows", () => {
+        expect({ schema, environments: Object.keys(packs).sort() })
+            .toEqual({ schema: 1, environments: ["production", "slot", "staging"] });
+    });
+
+    it("gives every environment a published launcher pack", () => {
+        expect(Object.values(packs).filter(pack => !launcherKinds.includes(pack))).toEqual([]);
+    });
+});
+
+it.each(PACK_KINDS.filter(kind => kind.endsWith("launcher")))("config/%s gives players the server in their list", (kind) => {
+    const files = readJson<IndexFile>(kind, "index.json").files.map(f => f.path);
+    expect(files).toContain("servers.dat");
+});
