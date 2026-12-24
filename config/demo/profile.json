@@ -1,6 +1,6 @@
 {
     "schema": 1,
-    "about": "The private demo pack: Create, AE2, Ars Nouveau, Farmer's Delight and the Arffornia mod, plus Mekanism and Mystical Agriculture for the milestones that use them (docs slice-2026-12.json). It is cut out of the full pack, so versions follow config/server and config/launcher. Of the full pack's recipe scripts only the cable and dye ones are taken: the others, and its data files for Create, turn Create outputs into items of mods the demo does not have.",
+    "about": "The private demo pack: Create, AE2, Ars Nouveau, Farmer's Delight and the Arffornia mod, plus Mekanism and Mystical Agriculture for the milestones that use them (docs slice-2026-12.json). It is cut out of the full pack, so versions follow config/server and config/launcher, except the ones listed in versions. Of the full pack's recipe scripts only the cable and dye ones are taken: the others, and its data files for Create, turn Create outputs into items of mods the demo does not have.",
     "mods": {
         "both": [
             "Arffornia Mod",
@@ -32,6 +32,7 @@
             "Searchables",
             "PlayerEmotes",
             "Clumps",
+            "GraveStone Mod",
             "FerriteCore ((Neo)Forge)",
             "ModernFix",
             "ServerCore",
@@ -51,6 +52,18 @@
             "Mouse Tweaks"
         ]
     },
+    "versions": [
+        {
+            "displayName": "AppleSkin",
+            "fileId": "7854442",
+            "why": "3.0.9. The mod is optional on the client only since 3.0.8."
+        },
+        {
+            "displayName": "FTB Teams",
+            "fileId": "7144060",
+            "why": "2101.1.5. The mod is optional on the client only since this version; later ones may need a newer FTB Library."
+        }
+    ],
     "files": {
         "both": [
             "config/ftbchunks-world.snbt",

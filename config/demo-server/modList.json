@@ -34,7 +34,7 @@
             {
                 "displayName": "FTB Teams",
                 "projectId": "404468",
-                "fileId": "6119437"
+                "fileId": "7144060"
             },
             {
                 "displayName": "KubeJS",
@@ -74,7 +74,7 @@
             {
                 "displayName": "AppleSkin",
                 "projectId": "248787",
-                "fileId": "5586600"
+                "fileId": "7854442"
             },
             {
                 "displayName": "AE2 JEI Integration",
@@ -155,6 +155,11 @@
                 "displayName": "Just Enough Items (JEI)",
                 "projectId": "238222",
                 "fileId": "6516057"
+            },
+            {
+                "displayName": "GraveStone Mod",
+                "projectId": "238551",
+                "fileId": "5794085"
             },
             {
                 "displayName": "ServerCore",
