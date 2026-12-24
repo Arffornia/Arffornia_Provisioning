@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-22T08:24:45.491Z",
+  "generatedAt": "2026-12-24T11:31:06.470Z",
   "files": [
     {
       "path": "config/arffornia-common.toml",
@@ -89,6 +89,66 @@
     {
       "path": "kubejs/data/ars_nouveau/tags/item/ritual_trade_blacklist.json",
       "hash": "26c612bfdcc2703dc5aad04012567347d5369c20",
+      "override": true
+    },
+    {
+      "path": "kubejs/data/farmersdelight/recipe/integration/create/filling/chocolate_pie.json",
+      "hash": "143d87facbf3af4db90c7d1e6aec2d2497fc79e9",
+      "override": true
+    },
+    {
+      "path": "kubejs/data/farmersdelight/recipe/integration/create/milling/rice_panicle.json",
+      "hash": "64e600e96ba4cffeb7700d931c96a3ba9efab5a3",
+      "override": true
+    },
+    {
+      "path": "kubejs/data/farmersdelight/recipe/integration/create/milling/wild_beetroots.json",
+      "hash": "cc9528f831be432bda1acffd7544a9b5923c7c37",
+      "override": true
+    },
+    {
+      "path": "kubejs/data/farmersdelight/recipe/integration/create/milling/wild_cabbages.json",
+      "hash": "1f1c7feb1422f08da1fe50427be7879a75181da2",
+      "override": true
+    },
+    {
+      "path": "kubejs/data/farmersdelight/recipe/integration/create/milling/wild_carrots.json",
+      "hash": "e0a6b08d84fa280b8d08a78730477b4ddeedc313",
+      "override": true
+    },
+    {
+      "path": "kubejs/data/farmersdelight/recipe/integration/create/milling/wild_onions.json",
+      "hash": "3f721e48affecb4e69d3ff0bc0577caa61d4b227",
+      "override": true
+    },
+    {
+      "path": "kubejs/data/farmersdelight/recipe/integration/create/milling/wild_potatoes.json",
+      "hash": "ad87d1f42051a4c349e4a97977803700c6e7bcb3",
+      "override": true
+    },
+    {
+      "path": "kubejs/data/farmersdelight/recipe/integration/create/milling/wild_rice.json",
+      "hash": "74e55d4a9b8c6ff0352b74c532ad639d1f3b5ac7",
+      "override": true
+    },
+    {
+      "path": "kubejs/data/farmersdelight/recipe/integration/create/milling/wild_tomatoes.json",
+      "hash": "02ff1e3fc904c5ce8a4c73792c64222e0ffc831f",
+      "override": true
+    },
+    {
+      "path": "kubejs/data/farmersdelight/recipe/integration/create/mixing/cabbage_slice_from_mixing.json",
+      "hash": "f18635266bc4c2f5aa75eac6ac37df9dacd75e99",
+      "override": true
+    },
+    {
+      "path": "kubejs/data/farmersdelight/recipe/integration/create/mixing/pie_crust_from_mixing.json",
+      "hash": "ddc0aa293228a269d6da1a0f7988fb8d66e56942",
+      "override": true
+    },
+    {
+      "path": "kubejs/data/farmersdelight/recipe/integration/create/mixing/tomato_sauce_from_mixing.json",
+      "hash": "77ea9c5a9db9e900924ac3e18f2a9462df69f791",
       "override": true
     },
     {
