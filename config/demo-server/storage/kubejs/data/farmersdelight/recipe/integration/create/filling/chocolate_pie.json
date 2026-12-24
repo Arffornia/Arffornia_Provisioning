@@ -1,0 +1,18 @@
+{
+  "type": "create:filling",
+  "ingredients": [
+    {
+      "item": "farmersdelight:pie_crust"
+    },
+    {
+      "type": "fluid_tag",
+      "amount": 500,
+      "fluid_tag": "c:chocolates"
+    }
+  ],
+  "results": [
+    {
+      "id": "farmersdelight:chocolate_pie"
+    }
+  ]
+}
