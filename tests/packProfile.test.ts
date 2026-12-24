@@ -39,6 +39,7 @@ describe("materializeProfile", () => {
     beforeEach(() => {
         configDir = fs.mkdtempSync(path.join(os.tmpdir(), "pack-profile-"));
         write("server/modList.json", MOD_LIST);
+        write("launcher/modList.json", MOD_LIST);
         write("server/modList.lock.json", { schema: 1, files: { "curseforge:1:11": "a", "curseforge:2:22": "b", "modrinth:abcdefgh": "c" } });
         write("server/storage/config/claims.snbt", "pvp: always");
         write("server/storage/kubejs/gate.js", "gate");
@@ -60,6 +61,30 @@ describe("materializeProfile", () => {
         expect(JSON.parse(output("modList.lock.json"))).toEqual({ schema: 1, files: { "curseforge:1:11": "a", "modrinth:abcdefgh": "c" } });
     });
 
+    describe("with a version of its own", () => {
+        const versions = [{ displayName: "Create", fileId: "12", why: "test" }];
+
+        it("lists that file and leaves the other mods alone", () => {
+            profile({ versions });
+
+            materializeProfile(configDir, "demo", "server");
+
+            expect(JSON.parse(output("modList.json")).mods).toEqual({
+                curseforge: [{ displayName: "Create", projectId: "1", fileId: "12" }],
+                modrinth: MOD_LIST.mods.modrinth,
+            });
+        });
+
+        it("keeps the lock entry `make locks` resolved for it, not the one of the full pack", () => {
+            profile({ versions });
+            write("demo-server/modList.lock.json", { schema: 1, files: { "curseforge:1:12": "own", "curseforge:9:99": "gone" } });
+
+            materializeProfile(configDir, "demo", "server");
+
+            expect(JSON.parse(output("modList.lock.json")).files).toEqual({ "curseforge:1:12": "own", "modrinth:abcdefgh": "c" });
+        });
+    });
+
     it("takes the chosen files, the patches and the overlays", () => {
         profile({ patches: [{ file: "config/claims.snbt", from: "always", to: "never", why: "test" }] });
         write("demo/overlay/both/kubejs/demo.js", "demo");
@@ -72,6 +97,8 @@ describe("materializeProfile", () => {
 
     it.each([
         ["a mod the full pack does not have", { mods: { both: ["Botania"] } }, /Botania/],
+        ["a version of a mod it does not take", { versions: [{ displayName: "Railcraft", fileId: "23", why: "test" }] }, /Railcraft/],
+        ["a version the full pack has too", { versions: [{ displayName: "Create", fileId: "11", why: "test" }] }, /already has/],
         ["a file the full pack does not have", { files: { both: ["config/gone.toml"] } }, /gone\.toml/],
         ["a patch whose text changed in the full pack", { patches: [{ file: "config/claims.snbt", from: "sometimes", to: "never", why: "test" }] }, /0 times/],
         ["a patch of a file it does not take", { patches: [{ file: "kubejs/railcraft.js", from: "railcraft", to: "x", why: "test" }] }, /not selected/],

@@ -43,6 +43,13 @@
       "hash": "e4104cf08ba6defb359fd0782e63f4a1605fc8a3",
       "size": 1444540
     },
+    "curseforge:238551:5794085": {
+      "path": "mods/gravestone-neoforge-1.21.1-1.0.24.jar",
+      "url": "https://edge.forgecdn.net/files/5794/85/gravestone-neoforge-1.21.1-1.0.24.jar",
+      "hashType": "sha1",
+      "hash": "1b4ef0dda54f0f3df45dabd49e61c81a46b01eb0",
+      "size": 317431
+    },
     "curseforge:246640:7180808": {
       "path": "mods/MysticalAgriculture-1.21.1-8.0.20.jar",
       "url": "https://edge.forgecdn.net/files/7180/808/MysticalAgriculture-1.21.1-8.0.20.jar",
@@ -50,12 +57,12 @@
       "hash": "e8e554af113970624001bd2bad1c154d09a44a9c",
       "size": 2315363
     },
-    "curseforge:248787:5586600": {
-      "path": "mods/appleskin-neoforge-mc1.21-3.0.5.jar",
-      "url": "https://edge.forgecdn.net/files/5586/600/appleskin-neoforge-mc1.21-3.0.5.jar",
+    "curseforge:248787:7854442": {
+      "path": "mods/appleskin-neoforge-mc1.21-3.0.9.jar",
+      "url": "https://edge.forgecdn.net/files/7854/442/appleskin-neoforge-mc1.21-3.0.9.jar",
       "hashType": "sha1",
-      "hash": "057b483076431549ca8257095e498e42321abb60",
-      "size": 57725
+      "hash": "81cf0e668f991f83ac8820c386fbd6c9c3602246",
+      "size": 75804
     },
     "curseforge:250398:6368976": {
       "path": "mods/Controlling-neoforge-1.21.1-19.0.5.jar",
@@ -169,12 +176,12 @@
       "hash": "8e97cffb520971410c9e007a17deaf1ccad831ca",
       "size": 885218
     },
-    "curseforge:404468:6119437": {
-      "path": "mods/ftb-teams-neoforge-2101.1.2.jar",
-      "url": "https://edge.forgecdn.net/files/6119/437/ftb-teams-neoforge-2101.1.2.jar",
+    "curseforge:404468:7144060": {
+      "path": "mods/ftb-teams-neoforge-2101.1.5.jar",
+      "url": "https://edge.forgecdn.net/files/7144/60/ftb-teams-neoforge-2101.1.5.jar",
       "hashType": "sha1",
-      "hash": "e9431f3b475359cb487e2f308a363844fee74da4",
-      "size": 248301
+      "hash": "16020d21198a82a80d3de1345ca30a13f43f9220",
+      "size": 266492
     },
     "curseforge:410811:6179042": {
       "path": "mods/ftb-essentials-neoforge-2101.1.6.jar",

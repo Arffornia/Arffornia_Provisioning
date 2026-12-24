@@ -1,0 +1,3 @@
+[general]
+	#Off: the Arcane path kit already holds the Worn Notebook, and for everyone else it takes one of nine hotbar slots on the first login.
+	spawnBook = false
