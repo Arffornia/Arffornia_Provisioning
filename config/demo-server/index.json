@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-24T16:55:01.845Z",
+  "generatedAt": "2026-12-24T20:24:50.147Z",
   "files": [
     {
       "path": "config/arffornia-common.toml",
@@ -9,6 +9,11 @@
     {
       "path": "config/arffornia-server.toml",
       "hash": "03c4f3ac5d424e95083b4cc3f60c7b24d14f1ccc",
+      "override": true
+    },
+    {
+      "path": "config/ars_nouveau-common.toml",
+      "hash": "562113bc9ca9495ca22a86516216e381da4c23eb",
       "override": true
     },
     {
