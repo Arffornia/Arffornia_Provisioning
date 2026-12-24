@@ -22,6 +22,11 @@
       "override": true
     },
     {
+      "path": "config/gravestone-server.toml",
+      "hash": "e84650340d462ce56b02f6790dd8e14044ca8020",
+      "override": true
+    },
+    {
       "path": "config/luckperms/db-export.json.gz",
       "hash": "f4c9937776163feb53c15b79ad36f7ffdc77a496",
       "override": true

@@ -43,6 +43,13 @@
       "hash": "e4104cf08ba6defb359fd0782e63f4a1605fc8a3",
       "size": 1444540
     },
+    "curseforge:238551:5794085": {
+      "path": "mods/gravestone-neoforge-1.21.1-1.0.24.jar",
+      "url": "https://edge.forgecdn.net/files/5794/85/gravestone-neoforge-1.21.1-1.0.24.jar",
+      "hashType": "sha1",
+      "hash": "1b4ef0dda54f0f3df45dabd49e61c81a46b01eb0",
+      "size": 317431
+    },
     "curseforge:246640:7180808": {
       "path": "mods/MysticalAgriculture-1.21.1-8.0.20.jar",
       "url": "https://edge.forgecdn.net/files/7180/808/MysticalAgriculture-1.21.1-8.0.20.jar",
