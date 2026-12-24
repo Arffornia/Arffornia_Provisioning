@@ -9,7 +9,7 @@ The Arffornia modpack configuration and the tool that applies it.
   [Nexus_Mods](https://github.com/Arffornia/Nexus_Mods) to sync `modList.json` and `storage/` of one
   kind into `/data` before the Minecraft server or proxy starts.
 
-The launcher reads `config/packs.json`, then the folder it names (`config/launcher/` by default), directly from GitHub. Architecture docs (coming soon): https://arffornia.github.io/docs/
+The launcher reads `config/packs.json`, then the folder it names (`config/launcher/` by default), directly from GitHub. Architecture docs: https://arffornia.github.io/docs/components/provisioning/
 
 > **`main` is production.** A commit to `config/**` reaches every player on their next launcher start
 > and every server on its next pod start (servers restart daily). Review content PRs accordingly.
