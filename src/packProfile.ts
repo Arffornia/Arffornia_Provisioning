@@ -1,5 +1,6 @@
 import * as fs from "fs";
 import * as path from "path";
+import { ModLock } from "./modLock";
 
 export const SIDES = ["server", "launcher"] as const;
 export type Side = typeof SIDES[number];
@@ -8,14 +9,17 @@ export interface ModEntry { displayName: string; projectId?: string; fileId?: st
 export interface ModList { mods: Record<string, ModEntry[]> }
 
 interface SideSelection { both?: string[]; server?: string[]; launcher?: string[] }
+/** Another file of a CurseForge mod than the full pack has. */
+interface VersionOverride { displayName: string; fileId: string; why: string }
 interface TextPatch { file: string; from: string; to: string; why: string }
 
 /** `config/<profile>/profile.json`: a smaller pack cut out of the full one. */
 export interface PackProfile {
     schema: 1;
     about: string;
-    /** Display names in `config/<side>/modList.json`: versions always come from the full pack. */
+    /** Display names in `config/<side>/modList.json`: versions come from the full pack, except the ones in `versions`. */
     mods: SideSelection;
+    versions?: VersionOverride[];
     /** Files of `config/<side>/storage`; a name ending with "/" takes the whole folder. */
     files: SideSelection;
     /** Exact text replacements in the files above. */
@@ -53,6 +57,22 @@ function requireSingleMatch(what: string, wanted: string[], found: string[]): vo
     }
 }
 
+function withOverrides(mods: ModList["mods"], overrides: VersionOverride[]): ModList["mods"] {
+    const fileIds = new Map(overrides.map((override) => [override.displayName, override.fileId]));
+    return { ...mods, curseforge: (mods.curseforge ?? []).map((mod) => ({ ...mod, fileId: fileIds.get(mod.displayName) ?? mod.fileId })) };
+}
+
+/** An override left behind after the full pack caught up would hold the smaller pack back on the next upgrade. */
+function checkOverrides(configDir: string, profile: PackProfile): void {
+    const chosen = SIDES.flatMap((side) => (readJson<ModList>(path.join(configDir, side, "modList.json")).mods.curseforge ?? [])
+        .filter((mod) => selected(profile.mods, side).includes(mod.displayName)));
+    for (const { displayName, fileId } of profile.versions ?? []) {
+        const files = chosen.filter((mod) => mod.displayName === displayName).map((mod) => mod.fileId);
+        if (files.length === 0) throw new Error(`versions: ${displayName} is not a CurseForge mod of this profile`);
+        if (files.includes(fileId)) throw new Error(`versions: the full pack already has file ${fileId} of ${displayName}, remove the entry`);
+    }
+}
+
 function writeJson(file: string, value: unknown, indent: number): void {
     fs.mkdirSync(path.dirname(file), { recursive: true });
     fs.writeFileSync(file, JSON.stringify(value, null, indent) + "\n");
@@ -70,6 +90,8 @@ export function profileKind(profile: string, side: Side): string {
  * Rebuild `config/<profile>-<side>/{modList.json,modList.lock.json,storage/}` from the full pack.
  * `config/<profile>/overlay/{both,<side>}` adds the files only this profile has.
  *
+ * The lock keeps what it already knew of a file only this profile uses; `make locks` resolves the new ones.
+ *
  * @throws If the profile names a mod, file or text that the full pack does not have.
  */
 export function materializeProfile(configDir: string, profileName: string, side: Side): void {
@@ -81,18 +103,22 @@ export function materializeProfile(configDir: string, profileName: string, side:
     const fullList = readJson<ModList>(path.join(configDir, side, "modList.json"));
     requireSingleMatch(`${kind} mods`, wantedMods, Object.values(fullList.mods).flat().map((entry) => entry.displayName));
     const wanted = new Set(wantedMods);
-    const mods = Object.fromEntries(Object.entries(fullList.mods)
-        .map(([source, entries]) => [source, entries.filter((entry) => wanted.has(entry.displayName))]));
+    checkOverrides(configDir, profile);
+    const mods = withOverrides(Object.fromEntries(Object.entries(fullList.mods)
+        .map(([source, entries]) => [source, entries.filter((entry) => wanted.has(entry.displayName))])), profile.versions ?? []);
     writeJson(path.join(outDir, "modList.json"), { mods }, 4);
 
-    const fullLock = readJson<{ schema: number; files: Record<string, unknown> }>(path.join(configDir, side, "modList.lock.json"));
+    const fullLock = readJson<ModLock>(path.join(configDir, side, "modList.lock.json"));
+    const ownLockPath = path.join(outDir, "modList.lock.json");
+    const ownLock = fs.existsSync(ownLockPath) ? readJson<ModLock>(ownLockPath) : { files: {} };
     const lockKeys = new Set([
         ...(mods.curseforge ?? []).map((m) => `curseforge:${m.projectId}:${m.fileId}`),
         ...(mods.modrinth ?? []).map((m) => `modrinth:${m.versionId}`),
     ]);
-    writeJson(path.join(outDir, "modList.lock.json"), {
+    writeJson(ownLockPath, {
         ...fullLock,
-        files: Object.fromEntries(Object.entries(fullLock.files).filter(([key]) => lockKeys.has(key))),
+        files: Object.fromEntries(Object.entries({ ...ownLock.files, ...fullLock.files })
+            .filter(([key]) => lockKeys.has(key)).sort(([a], [b]) => (a < b ? -1 : 1))),
     }, 2);
 
     const fullStorage = path.join(configDir, side, "storage");

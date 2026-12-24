@@ -1,6 +1,6 @@
 import fs from 'fs';
 import path from 'path';
-import { listProfiles, materializeProfile, SIDES } from './src/packProfile';
+import { listProfiles, materializeProfile, profileKind, SIDES } from './src/packProfile';
 import { buildLock, lockTargets, ModLock } from './src/modLock';
 
 // Writes config/<kind>/modList.lock.json so players and servers never ask the mod APIs at launch.
@@ -29,10 +29,13 @@ async function main() {
     for (const kind of kinds.length > 0 ? kinds : ['launcher', 'server']) {
         ok = (await generate(kind)) && ok;
     }
-    // A profile's lock is cut out of the ones just written.
+    // A profile's lock is cut out of the ones just written, then the files only this profile uses are resolved.
     const configDir = path.join(__dirname, 'config');
     for (const profile of listProfiles(configDir)) {
-        SIDES.forEach((side) => materializeProfile(configDir, profile, side));
+        for (const side of SIDES) {
+            materializeProfile(configDir, profile, side);
+            ok = (await generate(profileKind(profile, side))) && ok;
+        }
     }
     process.exit(ok ? 0 : 1);
 }
