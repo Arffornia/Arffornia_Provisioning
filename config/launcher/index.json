@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-08T18:38:16.865Z",
+  "generatedAt": "2026-12-24T11:21:08.869Z",
   "files": [
     {
       "path": "config/.gitkeep",
@@ -1809,6 +1809,11 @@
     {
       "path": "kubejs/server_scripts/02_mod_specific/18_rftools.js",
       "hash": "248eb4295adbb7d992d4f3b3de7182e08d7d64ae",
+      "override": true
+    },
+    {
+      "path": "kubejs/server_scripts/clean_stop.js",
+      "hash": "d105bafcc35c13b8168fd65ae742d4713b8a747c",
       "override": true
     },
     {

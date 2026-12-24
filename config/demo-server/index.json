@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-22T08:24:45.491Z",
+  "generatedAt": "2026-12-24T11:21:08.878Z",
   "files": [
     {
       "path": "config/arffornia-common.toml",
@@ -104,6 +104,11 @@
     {
       "path": "kubejs/server_scripts/02_mod_specific/15_ftb_colors.js",
       "hash": "09c8fcff96b97e2c361750356c22134d839b7fd2",
+      "override": true
+    },
+    {
+      "path": "kubejs/server_scripts/clean_stop.js",
+      "hash": "d105bafcc35c13b8168fd65ae742d4713b8a747c",
       "override": true
     },
     {
