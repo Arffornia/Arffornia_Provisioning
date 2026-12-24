@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-24T11:21:08.869Z",
+  "generatedAt": "2026-12-24T11:45:25.228Z",
   "files": [
     {
       "path": "config/.gitkeep",
@@ -1813,7 +1813,7 @@
     },
     {
       "path": "kubejs/server_scripts/clean_stop.js",
-      "hash": "d105bafcc35c13b8168fd65ae742d4713b8a747c",
+      "hash": "df244fd2eae683b230ff36a7ccd423872e61ec04",
       "override": true
     },
     {
