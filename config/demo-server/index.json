@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-24T11:29:01.433Z",
+  "generatedAt": "2026-12-24T11:56:00.683Z",
   "files": [
     {
       "path": "config/arffornia-common.toml",
@@ -23,7 +23,7 @@
     },
     {
       "path": "config/gravestone-server.toml",
-      "hash": "9f3508e7afd54174244953d1faff02a5a7c8bdf0",
+      "hash": "e84650340d462ce56b02f6790dd8e14044ca8020",
       "override": true
     },
     {
