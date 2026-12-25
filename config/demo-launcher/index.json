@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-24T10:11:39.218Z",
+  "generatedAt": "2026-12-25T07:27:22.015Z",
   "files": [
     {
       "path": "config/arffornia-common.toml",
@@ -158,7 +158,7 @@
     },
     {
       "path": "kubejs/server_scripts/tutorial_gate.js",
-      "hash": "94514b0433da7b791072d4ed3b9a82954572b3bc",
+      "hash": "31d2f2f7272cb8e32a323d5de62fbb1dafab88bd",
       "override": true
     },
     {
