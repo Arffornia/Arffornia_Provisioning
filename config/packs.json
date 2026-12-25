@@ -2,7 +2,7 @@
     "schema": 1,
     "packs": {
         "production": "launcher",
-        "staging": "launcher",
-        "slot": "launcher"
+        "staging": "demo-launcher",
+        "slot": "demo-launcher"
     }
 }
