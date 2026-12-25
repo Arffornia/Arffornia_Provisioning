@@ -73,6 +73,7 @@
             "defaultconfigs/ftblibrary/",
             "defaultconfigs/ftbxmodcompat/",
             "kubejs/config/",
+            "kubejs/assets/minecraft/atlases/blocks.json",
             "kubejs/assets/playeremotes/",
             "kubejs/data/mekanism/tags/block/cardboard_blacklist.json",
             "kubejs/server_scripts/02_mod_specific/14_ae2_cables.js",

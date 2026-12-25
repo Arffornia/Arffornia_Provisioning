@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-24T10:11:39.218Z",
+  "generatedAt": "2026-12-25T07:48:42.956Z",
   "files": [
     {
       "path": "config/arffornia-common.toml",
@@ -39,6 +39,11 @@
     {
       "path": "defaultconfigs/ftbxmodcompat/ftbxmodcompat.snbt",
       "hash": "21b37eb5e59104ea64b232af7be92ef00b9fc4cc",
+      "override": true
+    },
+    {
+      "path": "kubejs/assets/minecraft/atlases/blocks.json",
+      "hash": "d7a15dd43fd226a1b50c83703716b0cb9d987397",
       "override": true
     },
     {
