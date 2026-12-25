@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-08T18:38:16.865Z",
+  "generatedAt": "2026-12-25T07:48:42.931Z",
   "files": [
     {
       "path": "config/.gitkeep",
@@ -84,6 +84,11 @@
     {
       "path": "kubejs/assets/kubejs/lang/fr_fr.json",
       "hash": "2480e4bd23f70acc186be273049cd419f4a0a235",
+      "override": true
+    },
+    {
+      "path": "kubejs/assets/minecraft/atlases/blocks.json",
+      "hash": "d7a15dd43fd226a1b50c83703716b0cb9d987397",
       "override": true
     },
     {
