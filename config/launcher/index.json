@@ -1812,6 +1812,11 @@
       "override": true
     },
     {
+      "path": "kubejs/server_scripts/clean_stop.js",
+      "hash": "df244fd2eae683b230ff36a7ccd423872e61ec04",
+      "override": true
+    },
+    {
       "path": "kubejs/server_scripts/recipe_removals.js",
       "hash": "d49cde7a2bbe04ac61aec9f50cf42af9b0159121",
       "override": true

@@ -182,6 +182,11 @@
       "override": true
     },
     {
+      "path": "kubejs/server_scripts/clean_stop.js",
+      "hash": "df244fd2eae683b230ff36a7ccd423872e61ec04",
+      "override": true
+    },
+    {
       "path": "kubejs/server_scripts/demo_recipes.js",
       "hash": "55e53cd9e3532a06cc7bf498967d5ff2346c688b",
       "override": true

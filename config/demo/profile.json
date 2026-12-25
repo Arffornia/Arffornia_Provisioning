@@ -84,6 +84,7 @@
             "config/bfcrmod-common.toml",
             "config/luckperms/",
             "config/neoforwarding-server.toml",
+            "kubejs/server_scripts/clean_stop.js",
             "ops.json"
         ],
         "launcher": [
