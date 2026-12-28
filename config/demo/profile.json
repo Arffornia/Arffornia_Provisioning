@@ -31,6 +31,7 @@
             "Controlling",
             "Searchables",
             "PlayerEmotes",
+            "Inventory Sorter",
             "Clumps",
             "GraveStone Mod",
             "FerriteCore ((Neo)Forge)",
@@ -49,7 +50,9 @@
             "WebGUI",
             "Sodium",
             "Iris Shaders",
-            "Mouse Tweaks"
+            "Mouse Tweaks",
+            "Just Zoom",
+            "Konkrete"
         ]
     },
     "versions": [

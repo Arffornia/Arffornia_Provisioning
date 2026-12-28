@@ -43,6 +43,13 @@
       "hash": "1b4ef0dda54f0f3df45dabd49e61c81a46b01eb0",
       "size": 317431
     },
+    "curseforge:240633:6235889": {
+      "path": "mods/inventorysorter-1.21-24.0.20.jar",
+      "url": "https://edge.forgecdn.net/files/6235/889/inventorysorter-1.21-24.0.20.jar",
+      "hashType": "sha1",
+      "hash": "48b36fdde95ceedf5a4560bb0b614f4975fbb21e",
+      "size": 51199
+    },
     "curseforge:246640:7180808": {
       "path": "mods/MysticalAgriculture-1.21.1-8.0.20.jar",
       "url": "https://edge.forgecdn.net/files/7180/808/MysticalAgriculture-1.21.1-8.0.20.jar",
@@ -176,6 +183,13 @@
       "hash": "16020d21198a82a80d3de1345ca30a13f43f9220",
       "size": 266492
     },
+    "curseforge:410295:5453385": {
+      "path": "mods/konkrete_neoforge_1.9.9_MC_1.21.jar",
+      "url": "https://edge.forgecdn.net/files/5453/385/konkrete_neoforge_1.9.9_MC_1.21.jar",
+      "hashType": "sha1",
+      "hash": "97771eb287d5ac7fe667d1df9493d5e54c8ca1fa",
+      "size": 618842
+    },
     "curseforge:410811:6179042": {
       "path": "mods/ftb-essentials-neoforge-2101.1.6.jar",
       "url": "https://edge.forgecdn.net/files/6179/42/ftb-essentials-neoforge-2101.1.6.jar",
@@ -217,6 +231,13 @@
       "hashType": "sha1",
       "hash": "4524cd40cfa5019d8b5fbcb628b1616031838a0c",
       "size": 1429522
+    },
+    "curseforge:561885:6290230": {
+      "path": "mods/justzoom_neoforge_2.1.0_MC_1.21.1.jar",
+      "url": "https://edge.forgecdn.net/files/6290/230/justzoom_neoforge_2.1.0_MC_1.21.1.jar",
+      "hashType": "sha1",
+      "hash": "328da50972fa693b8e6f337d4a9560d4a6170ac3",
+      "size": 43798
     },
     "curseforge:60089:5637846": {
       "path": "mods/MouseTweaks-neoforge-mc1.21-2.26.1.jar",
