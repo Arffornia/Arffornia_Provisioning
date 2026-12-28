@@ -18,9 +18,9 @@ function tutorialGateFindExisting(level, spawn) {
   for (let dx = -r; dx <= r; dx++) {
     for (let dz = -r; dz <= r; dz++) {
       for (let dy = -TUTORIAL_GATE_Y_RANGE; dy <= TUTORIAL_GATE_Y_RANGE; dy++) {
-        const x = spawn.getX() + dx;
-        const y = spawn.getY() + dy;
-        const z = spawn.getZ() + dz;
+        let x = spawn.getX() + dx;
+        let y = spawn.getY() + dy;
+        let z = spawn.getZ() + dz;
         if (tutorialGateIsGate(level, x, y, z)) return [x, y, z];
       }
     }
@@ -41,13 +41,13 @@ function tutorialGateCanStand(level, x, y, z) {
 // Height closest to the spawn's first, then ring by ring, so the gate sits where players stand rather than on a roof.
 function tutorialGateFindSpot(level, spawn) {
   for (let i = 0; i <= 2 * TUTORIAL_GATE_Y_RANGE; i++) {
-    const y = spawn.getY() + (i % 2 === 0 ? i / 2 : -(i + 1) / 2);
+    let y = spawn.getY() + (i % 2 === 0 ? i / 2 : -(i + 1) / 2);
     for (let d = TUTORIAL_GATE_MIN_DISTANCE; d <= TUTORIAL_GATE_MAX_DISTANCE; d++) {
       for (let dx = -d; dx <= d; dx++) {
         for (let dz = -d; dz <= d; dz++) {
           if (Math.max(Math.abs(dx), Math.abs(dz)) !== d) continue;
-          const x = spawn.getX() + dx;
-          const z = spawn.getZ() + dz;
+          let x = spawn.getX() + dx;
+          let z = spawn.getZ() + dz;
           if (tutorialGateCanStand(level, x, y, z)) return [x, y, z];
         }
       }

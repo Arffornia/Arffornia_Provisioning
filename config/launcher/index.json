@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-08T18:38:16.865Z",
+  "generatedAt": "2026-12-25T07:27:21.990Z",
   "files": [
     {
       "path": "config/.gitkeep",
@@ -1823,7 +1823,7 @@
     },
     {
       "path": "kubejs/server_scripts/tutorial_gate.js",
-      "hash": "46adebc5de0e1c284147b55d583b07ecf2440b87",
+      "hash": "586177213fe8c6c83b9bc6b1558c3a6a4843ccd8",
       "override": true
     },
     {
