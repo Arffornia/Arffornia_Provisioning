@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-24T20:24:50.147Z",
+  "generatedAt": "2026-12-28T11:06:58.707Z",
   "files": [
     {
       "path": "config/arffornia-common.toml",
@@ -184,6 +184,11 @@
     {
       "path": "kubejs/server_scripts/clean_stop.js",
       "hash": "df244fd2eae683b230ff36a7ccd423872e61ec04",
+      "override": true
+    },
+    {
+      "path": "kubejs/server_scripts/comfort.js",
+      "hash": "f40b58e6ba88463ada4a4a23c6f98480158db93d",
       "override": true
     },
     {
