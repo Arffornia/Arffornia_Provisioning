@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28T11:06:58.707Z",
+  "generatedAt": "2026-12-28T11:07:00.059Z",
   "files": [
     {
       "path": "config/arffornia-common.toml",
@@ -28,7 +28,7 @@
     },
     {
       "path": "config/ftbessentials.snbt",
-      "hash": "8043f1482cc80d06c6e4ad5cd276dbea0aeba001",
+      "hash": "fa7e2839841cc9218f12d30ecd2913c25ff53ae5",
       "override": true
     },
     {
