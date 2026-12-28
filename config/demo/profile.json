@@ -119,6 +119,12 @@
             "why": "No player combat inside a claimed base."
         },
         {
+            "file": "config/ftbchunks-world.snbt",
+            "from": "force_load_mode: \"default\"",
+            "to": "force_load_mode: \"always\"",
+            "why": "The factory keeps working while the whole team is offline, within the 25 chunks a team can load."
+        },
+        {
             "file": "kubejs/data/mekanism/tags/block/cardboard_blacklist.json",
             "from": "\"minecraft:vault\",\"#waystones:waystones\"",
             "to": "\"minecraft:vault\"",
