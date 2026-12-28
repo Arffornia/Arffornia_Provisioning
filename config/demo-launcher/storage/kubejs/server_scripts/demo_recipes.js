@@ -2,6 +2,9 @@ ServerEvents.recipes((event) => {
   // This line and the decompressions below are copied from the full pack, whose other scripts name absent mods.
   event.remove({ id: "mekanism:compat/ae2/certus_quartz_dust_to_silicon" });
 
+  // The vanilla crafter has no player behind it, so it makes any recipe a goal still locks.
+  event.remove({ id: "minecraft:crafter" });
+
   // Mystical Agriculture gives these through tags that no mod of the demo fills: crafted, they give nothing.
   const emptyEssenceRecipes = [
     "common/aluminum_ingot",

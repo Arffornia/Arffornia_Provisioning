@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-25T07:27:22.015Z",
+  "generatedAt": "2026-12-28T11:42:20.637Z",
   "files": [
     {
       "path": "config/arffornia-common.toml",
@@ -13,7 +13,7 @@
     },
     {
       "path": "config/ftbchunks-world.snbt",
-      "hash": "16a360bb5308bf1b700499a1df5542fab226c255",
+      "hash": "a02bde5422c0184e871612edfea8f3763518f5ed",
       "override": true
     },
     {
@@ -153,7 +153,7 @@
     },
     {
       "path": "kubejs/server_scripts/demo_recipes.js",
-      "hash": "55e53cd9e3532a06cc7bf498967d5ff2346c688b",
+      "hash": "05503947b9a3980518259fab9db409d5cb69525a",
       "override": true
     },
     {

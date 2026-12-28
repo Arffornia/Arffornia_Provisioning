@@ -47,6 +47,11 @@
                 "fileId": "6184623"
             },
             {
+                "displayName": "Konkrete",
+                "projectId": "410295",
+                "fileId": "5453385"
+            },
+            {
                 "displayName": "Patchouli",
                 "projectId": "306770",
                 "fileId": "6164617"
@@ -65,6 +70,11 @@
                 "displayName": "AE2 JEI Integration",
                 "projectId": "1074338",
                 "fileId": "5748513"
+            },
+            {
+                "displayName": "Inventory Sorter",
+                "projectId": "240633",
+                "fileId": "6235889"
             },
             {
                 "displayName": "GeckoLib",
@@ -115,6 +125,11 @@
                 "displayName": "Sodium",
                 "projectId": "394468",
                 "fileId": "6382651"
+            },
+            {
+                "displayName": "Just Zoom",
+                "projectId": "561885",
+                "fileId": "6290230"
             },
             {
                 "displayName": "Clumps",
