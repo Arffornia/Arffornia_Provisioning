@@ -4,4 +4,12 @@
 			enabled: false
 		}
 	}
+	teleportation: {
+		home: {
+			max: 3
+		}
+		rtp: {
+			max_distance: 3000
+		}
+	}
 }

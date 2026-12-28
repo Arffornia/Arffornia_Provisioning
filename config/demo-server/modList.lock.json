@@ -50,6 +50,13 @@
       "hash": "1b4ef0dda54f0f3df45dabd49e61c81a46b01eb0",
       "size": 317431
     },
+    "curseforge:240633:6235889": {
+      "path": "mods/inventorysorter-1.21-24.0.20.jar",
+      "url": "https://edge.forgecdn.net/files/6235/889/inventorysorter-1.21-24.0.20.jar",
+      "hashType": "sha1",
+      "hash": "48b36fdde95ceedf5a4560bb0b614f4975fbb21e",
+      "size": 51199
+    },
     "curseforge:246640:7180808": {
       "path": "mods/MysticalAgriculture-1.21.1-8.0.20.jar",
       "url": "https://edge.forgecdn.net/files/7180/808/MysticalAgriculture-1.21.1-8.0.20.jar",
