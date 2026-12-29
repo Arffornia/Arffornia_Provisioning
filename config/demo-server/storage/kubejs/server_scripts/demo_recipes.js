@@ -2,6 +2,9 @@ ServerEvents.recipes((event) => {
   // This line and the decompressions below are copied from the full pack, whose other scripts name absent mods.
   event.remove({ id: "mekanism:compat/ae2/certus_quartz_dust_to_silicon" });
 
+  // Create crushes this block into 18 nuggets: 1.25 ingots of infused gold came back as 2, without end.
+  event.remove({ id: "mekanism:metallurgic_infusing/blackstone_to_gilded_blackstone" });
+
   // The vanilla crafter has no player behind it, so it makes any recipe a goal still locks.
   event.remove({ id: "minecraft:crafter" });
 
