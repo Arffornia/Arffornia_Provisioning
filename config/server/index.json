@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-25T07:27:21.892Z",
+  "generatedAt": "2026-12-29T16:47:11.896Z",
   "files": [
     {
       "path": "config/.gitkeep",
@@ -73,7 +73,7 @@
     },
     {
       "path": "config/bluemap/plugin.conf",
-      "hash": "14fc792dfe7e9b876f8edade8e15b18f0f9b58a8",
+      "hash": "6a870d6f8b7a7fcd0659ef2f698ea32cd058dba3",
       "override": true
     },
     {
