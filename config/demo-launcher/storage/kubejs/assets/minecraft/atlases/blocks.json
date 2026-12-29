@@ -1,0 +1,298 @@
+{
+  "sources": [
+    {
+      "type": "minecraft:filter",
+      "pattern": {
+        "namespace": "^advanced_ae$",
+        "path": "^item/(quantum_armor|quantum_armor_glowmask)$"
+      }
+    },
+    {
+      "type": "minecraft:filter",
+      "pattern": {
+        "namespace": "^ars_elemental$",
+        "path": "^item/(spell_horn)$"
+      }
+    },
+    {
+      "type": "minecraft:filter",
+      "pattern": {
+        "namespace": "^ars_nouveau$",
+        "path": "^block/(scryers_eye_squinting|storage_catalog_unfiltered)$"
+      }
+    },
+    {
+      "type": "minecraft:filter",
+      "pattern": {
+        "namespace": "^ars_nouveau$",
+        "path": "^item/(enchanters_eye|enchanters_rod_cast|enchanters_rod_stowed|enchanters_shield|enchanters_sword|spell_crossbow|spellbook_black|spellbook_blue|spellbook_brown|spellbook_cyan|spellbook_gray|spellbook_green|spellbook_light_blue|spellbook_light_gray|spellbook_lime|spellbook_magenta|spellbook_orange|spellbook_pink|spellbook_purple|spellbook_red|spellbook_white|spellbook_yellow)$"
+      }
+    },
+    {
+      "type": "minecraft:filter",
+      "pattern": {
+        "namespace": "^ars_nouveau$",
+        "path": "^item/heavy_armor/(heavy_armor_black|heavy_armor_blue|heavy_armor_brown|heavy_armor_cyan|heavy_armor_gray|heavy_armor_green|heavy_armor_light_blue|heavy_armor_light_gray|heavy_armor_lime|heavy_armor_magenta|heavy_armor_orange|heavy_armor_pink|heavy_armor_purple|heavy_armor_red|heavy_armor_white|heavy_armor_yellow)$"
+      }
+    },
+    {
+      "type": "minecraft:filter",
+      "pattern": {
+        "namespace": "^ars_nouveau$",
+        "path": "^item/light_armor/(light_armor|light_armor_black|light_armor_blue|light_armor_brown|light_armor_cyan|light_armor_gray|light_armor_green|light_armor_light_blue|light_armor_light_gray|light_armor_lime|light_armor_magenta|light_armor_orange|light_armor_pink|light_armor_purple|light_armor_red|light_armor_white|light_armor_yellow)$"
+      }
+    },
+    {
+      "type": "minecraft:filter",
+      "pattern": {
+        "namespace": "^ars_nouveau$",
+        "path": "^item/medium_armor/(medium_armor|medium_armor_black|medium_armor_blue|medium_armor_brown|medium_armor_cyan|medium_armor_gray|medium_armor_green|medium_armor_light_blue|medium_armor_light_gray|medium_armor_lime|medium_armor_magenta|medium_armor_orange|medium_armor_pink|medium_armor_purple|medium_armor_red|medium_armor_white|medium_armor_yellow)$"
+      }
+    },
+    {
+      "type": "minecraft:filter",
+      "pattern": {
+        "namespace": "^ars_nouveau$",
+        "path": "^item/sbn/(spellbook_black|spellbook_blue|spellbook_brown|spellbook_cyan|spellbook_gray|spellbook_green|spellbook_light_blue|spellbook_light_gray|spellbook_lime|spellbook_magenta|spellbook_orange|spellbook_pink|spellbook_purple|spellbook_red|spellbook_white|spellbook_yellow)$"
+      }
+    },
+    {
+      "type": "minecraft:filter",
+      "pattern": {
+        "namespace": "^arsdelight$",
+        "path": "^item/(enchanters_knife)$"
+      }
+    },
+    {
+      "type": "minecraft:filter",
+      "pattern": {
+        "namespace": "^cataclysm$",
+        "path": "^block/(abyssal_egg_layer|cursed_tombstone_off|cursed_tombstone_on|mechanical_fusion_anvil_layer)$"
+      }
+    },
+    {
+      "type": "minecraft:filter",
+      "pattern": {
+        "namespace": "^cataclysm$",
+        "path": "^block/altar_of_fire/(altar_of_fire|altarfire_0|altarfire_1|altarfire_2|altarfire_3|altarfire_4|altarfire_5|altarfire_6|altarfire_7)$"
+      }
+    },
+    {
+      "type": "minecraft:filter",
+      "pattern": {
+        "namespace": "^cataclysm$",
+        "path": "^item/(ancient_spear|astrape|azure_sea_shield|black_steel_targe|bulwark_of_the_flame|ceraunus|ceraunus_chain|cursed_bow|cursed_bow_ghost|gauntlet_of_bulwark|gauntlet_of_bulwark_layer|gauntlet_of_guard|gauntlet_of_guard_layer|gauntlet_of_maelstrom|gauntlet_of_maelstrom_layer|laser_gatling|laser_gatling_layer|meat_shredder|meat_shredder_layer|soul_render|soul_render_ghost|the_annihilator|the_annihilator_ghost|the_immolator|the_immolator_ghost|the_incinerator|tidal_claws|void_assualt_shoulder_weapon|void_assualt_shoulder_weapon_layer|void_forge|void_forge_layer|wither_assualt_shoulder_weapon|wither_assualt_shoulder_weapon_layer|wrath_of_desert|wrath_of_desert_ghost)$"
+      }
+    },
+    {
+      "type": "minecraft:filter",
+      "pattern": {
+        "namespace": "^createaddition$",
+        "path": "^block/accumulator/(accumulator_old)$"
+      }
+    },
+    {
+      "type": "minecraft:filter",
+      "pattern": {
+        "namespace": "^createaddition$",
+        "path": "^block/modular_accumulator/(block_connected_dev|block_connected_old|block_connected_old2|block_connected_variant1|block_connected_variant2|block_top_connected_old)$"
+      }
+    },
+    {
+      "type": "minecraft:filter",
+      "pattern": {
+        "namespace": "^createaddition$",
+        "path": "^block/overcharged_casing/(overcharged_casing_connected)$"
+      }
+    },
+    {
+      "type": "minecraft:filter",
+      "pattern": {
+        "namespace": "^createaddition$",
+        "path": "^block/tesla_coil/(lightning|tesla_coil_old)$"
+      }
+    },
+    {
+      "type": "minecraft:filter",
+      "pattern": {
+        "namespace": "^createrailwaysnavigator$",
+        "path": "^item/navigator_backgrounds/(0|1)$"
+      }
+    },
+    {
+      "type": "minecraft:filter",
+      "pattern": {
+        "namespace": "^enderio$",
+        "path": "^item/(big_advanced_filter|big_entity_filter|big_filter|dark_steel_treetap|dark_steel_upgrade_blank|dark_steel_upgrade_direct|dark_steel_upgrade_elytra|dark_steel_upgrade_empowered_1|dark_steel_upgrade_empowered_2|dark_steel_upgrade_empowered_3|dark_steel_upgrade_empowered_4|dark_steel_upgrade_fork|dark_steel_upgrade_glide|dark_steel_upgrade_gogglesofrevealing|dark_steel_upgrade_inv|dark_steel_upgrade_inv1|dark_steel_upgrade_inv2|dark_steel_upgrade_nightvision|dark_steel_upgrade_padding|dark_steel_upgrade_penetration_1|dark_steel_upgrade_penetration_2|dark_steel_upgrade_sounddetector|dark_steel_upgrade_speedboost1|dark_steel_upgrade_speedboost2|dark_steel_upgrade_speedboost3|dark_steel_upgrade_spoon|dark_steel_upgrade_swim|dark_steel_upgrade_thaumaturge_robes_chest|dark_steel_upgrade_thaumaturge_robes_feet|dark_steel_upgrade_thaumaturge_robes_legs|dark_steel_upgrade_tnt|dark_steel_upgrade_tnt1|dark_steel_upgrade_tnt2|dark_steel_upgrade_tnt3|dark_steel_upgrade_tnt4|dark_steel_upgrade_top|empowered_5_upgrade|enchantment_filter_big|enchantment_filter_normal|existing_filter|item_dark_steel_upgrade_solar|item_dark_steel_upgrade_solar1|item_dark_steel_upgrade_solar2|item_dark_steel_upgrade_solar3|jump_upgrade_1|jump_upgrade_2|jump_upgrade_3|limited_filter|micro_anvil_upgrade|mini_anvil_upgrade|mod_filter|pocket_anvil_upgrade|power_filter|spare_keys|step_assist_upgrade|travel_upgrade)$"
+      }
+    },
+    {
+      "type": "minecraft:filter",
+      "pattern": {
+        "namespace": "^fargostalismans$",
+        "path": "^item/(aether_talisman|crucible_of_the_cosmos|elemental_assembler|force_of_environment_unused|force_of_negative_alt|multitask_center|soul_of_minecraft_still)$"
+      }
+    },
+    {
+      "type": "minecraft:filter",
+      "pattern": {
+        "namespace": "^forbidden_arcanus$",
+        "path": "^block/(black_hole_aura_0|black_hole_aura_1|black_hole_aura_2)$"
+      }
+    },
+    {
+      "type": "minecraft:filter",
+      "pattern": {
+        "namespace": "^industrialforegoing$",
+        "path": "^block/(mycelial|mycelial_clean)$"
+      }
+    },
+    {
+      "type": "minecraft:filter",
+      "pattern": {
+        "namespace": "^irons_spellbooks$",
+        "path": "^block/(scroll_forge_paper)$"
+      }
+    },
+    {
+      "type": "minecraft:filter",
+      "pattern": {
+        "namespace": "^irons_spellbooks$",
+        "path": "^item/(pyrium_staff_head|sabermore)$"
+      }
+    },
+    {
+      "type": "minecraft:filter",
+      "pattern": {
+        "namespace": "^minecolonies$",
+        "path": "^block/books/(blockhuttownhallbook|map|sketchbook_2)$"
+      }
+    },
+    {
+      "type": "minecraft:filter",
+      "pattern": {
+        "namespace": "^minecolonies$",
+        "path": "^icons/(bad_weather|bed_icon|house_big|hungry|mourning|raid_icon|sick_icon|working)$"
+      }
+    },
+    {
+      "type": "minecraft:filter",
+      "pattern": {
+        "namespace": "^minecolonies$",
+        "path": "^icons/research/(childgrowth1|childgrowth2|childgrowth3|childgrowth4|childgrowth5|happy1|happy2|happy3|happy4|happy5|hp1|hp2|hp3|hp4|hp5|hp6|regeneration1|regeneration2|regeneration3|regeneration4|regeneration5|saturation1|saturation2|saturation3|saturation4|saturation5|speed1|speed2|speed3|speed4|xpgain1|xpgain2|xpgain3|xpgain4|xpgain5)$"
+      }
+    },
+    {
+      "type": "minecraft:filter",
+      "pattern": {
+        "namespace": "^minecolonies$",
+        "path": "^icons/work/(archer_combat|archer_uni|baker|chickenherder|composter|cook|cowboy|crusher|delivery|farmer|florist|knight_combat|lumberjack_search|miner|sawmill|teacher_student|undertaker)$"
+      }
+    },
+    {
+      "type": "minecraft:filter",
+      "pattern": {
+        "namespace": "^minecolonies$",
+        "path": "^item/magicalarrows/(magical_arrow1|magical_arrow2|magical_arrow3|magical_arrow4|magical_arrow5|magical_arrow6)$"
+      }
+    },
+    {
+      "type": "minecraft:filter",
+      "pattern": {
+        "namespace": "^mob_grinding_utils$",
+        "path": "^item/(monocle_armour)$"
+      }
+    },
+    {
+      "type": "minecraft:filter",
+      "pattern": {
+        "namespace": "^nbt$",
+        "path": "^block/(bubble)$"
+      }
+    },
+    {
+      "type": "minecraft:filter",
+      "pattern": {
+        "namespace": "^not_enough_glyphs$",
+        "path": "^item/(spell_binder_black|spell_binder_blue|spell_binder_brown|spell_binder_cyan|spell_binder_gray|spell_binder_green|spell_binder_light_blue|spell_binder_light_gray|spell_binder_lime|spell_binder_magenta|spell_binder_orange|spell_binder_pink|spell_binder_purple|spell_binder_red|spell_binder_white|spell_binder_yellow)$"
+      }
+    },
+    {
+      "type": "minecraft:filter",
+      "pattern": {
+        "namespace": "^occultism$",
+        "path": "^item/armor/(otherworld_goggles_model)$"
+      }
+    },
+    {
+      "type": "minecraft:filter",
+      "pattern": {
+        "namespace": "^oritech$",
+        "path": "^block/models/(assembler_block|assembler_block_glowmask|atomic_forge_block|augment_application_block|basic_generator_block|basic_generator_block_glowmask|big_solar_panel_block|bio_generator_block|centrifuge_block|cooler_block|deep_drill_block|drone_port_block|enchanter_block|enchantment_catalyst_block|foundry_block|fragment_forge_block|fuel_generator_block|laser_arm_block|laser_arm_block_glowmask|lava_generator_block|particle_collector_block|pipe_booster_block|powered_furnace_block|pulverizer_block|pump_block|refinery_block|refinery_module_block|steam_engine_block|tech_door|treefeller_block|unstable_container)$"
+      }
+    },
+    {
+      "type": "minecraft:filter",
+      "pattern": {
+        "namespace": "^oritech$",
+        "path": "^item/models/(portable_laser|portable_laser_glowmask|promethium_axe|promethium_pickaxe)$"
+      }
+    },
+    {
+      "type": "minecraft:filter",
+      "pattern": {
+        "namespace": "^pneumaticcraft$",
+        "path": "^pnc_model/(elevator|heat_frame_cold|heat_frame_cool|heat_frame_hot|heat_frame_super_cold|heat_frame_super_hot|heat_frame_very_cold|heat_frame_very_hot|heat_frame_warm|pneumatic_door_base|pressure_chamber_interface|transfer_gadget_in)$"
+      }
+    },
+    {
+      "type": "minecraft:filter",
+      "pattern": {
+        "namespace": "^pneumaticcraft$",
+        "path": "^pnc_model/modules/(air_grate_upgraded|charging_module_upgraded|gauge_module_upgraded|redstone_upgraded|regulator_upgraded|safety_valve_upgraded|thermostat_module_upgraded|vacuum_upgraded)$"
+      }
+    },
+    {
+      "type": "minecraft:filter",
+      "pattern": {
+        "namespace": "^projectred_fabrication$",
+        "path": "^item/(ic_active|ic_inert|valid_die_template|valid_die_v1)$"
+      }
+    },
+    {
+      "type": "minecraft:filter",
+      "pattern": {
+        "namespace": "^projectred_integration$",
+        "path": "^block/surface/(and-0|and-1|and-2|and-3|andcell-0|andcell-1|buffcell-0|buffcell-1|buffer-0|buffer-1|buffer-2|buffer-3|busconv-0|busconv-1|busconv-2|businput-0|busrand1-0|busrand1-1|busrand2-0|busrand2-1|busxcvr-0|busxcvr-1|comparator-0|comparator-1|comparator-2|comparator-3|count-0|count-1|decrand-0|decrand-1|decrand-2|decrand-3|decrand-4|decrand-5|ic1-0|ic1-1|ic1-2|ic1-3|ic2-0|ic2-1|ic2-2|ic2-3|invcell-0|io_analog-0|io_redstone-0|lightsensor-0|multiplexer-0|multiplexer-1|multiplexer-2|multiplexer-3|multiplexer-4|multiplexer-5|nand-0|nand-1|nand-2|nand-3|nor-0|nor-1|nor-2|nor-3|not-0|not-1|not-2|not-3|or-0|or-1|or-2|or-3|pulse-0|pulse-1|pulse-2|rainsensor-0|rand-0|rand-1|rand-2|rand-3|rand-4|rand-5|rand-6|repeater-0|repeater-1|rslatch-0|rslatch-1|rslatch2-0|rslatch2-1|rslatch2-2|rslatch2-3|statecell-0|statecell-1|statecell-2|statecell-3|statecell-4|sync-0|sync-1|sync-2|sync-3|sync-4|sync-5|time-0|time-1|time-2|toglatch-0|toglatch-1|translatch-0|translatch-1|translatch-2|translatch-3|translatch-4|transparent-latch-cell-0|transparent-latch-cell-1|transparent-latch-cell-2|transparent-latch-cell-3|transparent-latch-cell-4|xnor-0|xnor-1|xnor-2|xnor-3|xnor-4|xor-0|xor-1|xor-2|xor-3)$"
+      }
+    },
+    {
+      "type": "minecraft:filter",
+      "pattern": {
+        "namespace": "^railcraft$",
+        "path": "^entity/minecart/(tank|track_layer_contents|track_relayer_contents|track_remover_contents|track_undercutter_contents)$"
+      }
+    },
+    {
+      "type": "minecraft:filter",
+      "pattern": {
+        "namespace": "^relics$",
+        "path": "^item/model/(amphibian_boot|aqua_walker|arrow_quiver|drowned_belt|elytra_booster_0|elytra_booster_1|enders_hand|holy_locket|hunter_belt|jellyfish_necklace|leather_belt|magma_walker|midnight_robe|phantom_boot|rage_glove|reflection_necklace|springy_boot)$"
+      }
+    },
+    {
+      "type": "minecraft:filter",
+      "pattern": {
+        "namespace": "^theurgy$",
+        "path": "^block/(incubator_vessel_bronze|incubator_vessel_gold|incubator_vessel_iron)$"
+      }
+    },
+    {
+      "type": "minecraft:filter",
+      "pattern": {
+        "namespace": "^xycraft_world$",
+        "path": "^block/connected/(glass_viewer_rgb_frost)$"
+      }
+    }
+  ]
+}
