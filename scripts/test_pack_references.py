@@ -61,8 +61,8 @@ def recipe_graph_of_the_dump() -> dict:
     }
 
 
-def found(changes: pr.Changes, *references: pr.Reference) -> list[str]:
-    graph = recipe_graph_of_the_dump()
+def found(changes: pr.Changes, *references: pr.Reference, graph: dict | None = None) -> list[str]:
+    graph = graph or recipe_graph_of_the_dump()
     before, after = (pr.Reach(recipe_graph, graph, pr.NO_GOALS, c) for c in (pr.Changes(), changes))
     return pr.problems(list(references), ITEMS, changes, before, after)
 
@@ -96,6 +96,14 @@ class PackReferences(unittest.TestCase):
         update = change(jar("bakery", ["oven", "dough", "bread"], {"oven": OVEN, "dough": DOUGH}))
 
         self.assertEqual(found(update, pr.Reference("goal", BREAD)), ["goal: bakery:bread can no longer be made, its recipe is gone"])
+
+    def test_names_an_item_whose_lost_recipe_has_a_staged_equivalent(self):
+        update = change(jar("bakery", ["oven", "dough", "bread"], {"oven": OVEN, "dough": DOUGH}))
+        graph = recipe_graph_of_the_dump()
+        equivalent = {"equivalents": ["bakery:bread"], "equivalent_originals": [graph["recipes"][3]]}
+
+        self.assertEqual(found(update, pr.Reference("goal", BREAD), graph=graph | equivalent),
+                         ["goal: bakery:bread can no longer be made, its recipe is gone"])
 
     def test_accepts_a_recipe_an_update_renamed(self):
         update = change(jar("bakery", ["oven", "dough", "bread"], {"oven": OVEN, "dough": DOUGH, "baking/bread": BREAD}))

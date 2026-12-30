@@ -192,7 +192,7 @@ def without(graph: dict, changes: Changes) -> dict:
         return (id_ not in changes.gone_recipes and not namespaces & changes.gone_mods.keys()
                 and not any(set(graph["alts"][slot[0]]) <= gone for slot in made))
 
-    return graph | {"recipes": [row for row in graph["recipes"] if stays(row)]}
+    return graph | {part: [row for row in graph.get(part, []) if stays(row)] for part in ("recipes", "equivalent_originals")}
 
 
 class Reach:
