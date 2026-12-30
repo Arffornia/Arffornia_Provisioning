@@ -38,6 +38,8 @@ ITEM_ID = re.compile(r"[a-z0-9_.-]+:[a-z0-9_./-]+")
 @dataclass(frozen=True)
 class PackSource:
     kind: str
+    # The pack's name in the website's pack-visibility.json.
+    site_pack: str
     dump: str
     # The commit whose config/<kind>/ the dumped server ran. Change it together with `dump`.
     dumped_at: str
@@ -46,9 +48,9 @@ class PackSource:
 
 
 PACKS = {
-    "demo": PackSource("demo-server", "scripts/fixtures/demo-2026-12-22/demo.tar.xz",
+    "demo": PackSource("demo-server", "demo-launcher", "scripts/fixtures/demo-2026-12-22/demo.tar.xz",
                        "b5decc64dec74944eab471c2b8bfa127d8f5e886", "slice-2026-12.json"),
-    "full": PackSource("server", "scripts/fixtures/pack-2026-12-22/nopack.tar.xz",
+    "full": PackSource("server", "launcher", "scripts/fixtures/pack-2026-12-22/nopack.tar.xz",
                        "b5decc64dec74944eab471c2b8bfa127d8f5e886", None),
 }
 
@@ -246,14 +248,15 @@ def criteria_references(source: str, criteria: dict, proofs: dict) -> Iterator[R
         yield Reference(source, item, hidden_without_mod=True)
 
 
-def content_references(resources: pathlib.Path) -> Iterator[Reference]:
+def content_references(resources: pathlib.Path, site_pack: str) -> Iterator[Reference]:
     def read(name: str) -> dict:
         return json.loads((resources / name).read_text(encoding="utf-8"))
 
     proofs = read("content/advancement-proofs.json")["advancements"]
+    hidden = read("content/pack-visibility.json")["packs"][site_pack]["hidden"].get("quests", {})
     for kind, entries in (("quest", read("paths/quests.json")["quests"]), ("contract", read("contracts/catalogue.json")["contracts"])):
         for entry in entries:
-            if entry.get("status", "published") == "published":
+            if entry.get("status", "published") == "published" and entry["key"] not in hidden:
                 yield from criteria_references(f"{kind} \"{entry['name']['en']}\" ({entry['key']})", entry["criteria"], proofs)
     for file in sorted((resources / "kits").glob("*.json")):
         kit = json.loads(file.read_text(encoding="utf-8"))
@@ -326,7 +329,7 @@ def check_pack(name: str, args: argparse.Namespace, rg) -> list[str]:
     config = ROOT / "config" / source.kind
     now = read_mods(json.loads((config / "modList.json").read_text()), json.loads((config / "modList.lock.json").read_text()))
     changes = compare(mods_at(source.dumped_at, source.kind), now, items)
-    references = [*goal_references(model), *content_references(resources)]
+    references = [*goal_references(model), *content_references(resources, source.site_pack)]
     found = problems(references, items, changes, Reach(rg, graph, model, Changes()), Reach(rg, graph, model, changes))
     goals = f"{len(model['milestones'])} goals" if model["milestones"] else "no goals (none is published for it)"
     print(f"{name} pack: {goals}, {len(references)} item references; since the dump: {', '.join(changes.summary) or 'same mods'}. "

@@ -3,6 +3,7 @@ import json
 import os
 import pathlib
 import sys
+import tempfile
 import unittest
 import zipfile
 
@@ -131,6 +132,24 @@ class PackReferences(unittest.TestCase):
 
     def test_leaves_out_a_quest_on_a_mod_the_pack_never_had(self):
         self.assertEqual(found(pr.Changes(), pr.Reference("quest", "forest:bow", hidden_without_mod=True)), [])
+
+    def test_leaves_out_a_quest_the_website_hides_in_this_pack(self):
+        quests = [{"key": key, "name": {"en": key}, "criteria": {"item": BREAD}} for key in ("shown", "hidden")]
+        files = {
+            "content/advancement-proofs.json": {"advancements": {}},
+            "content/pack-visibility.json": {"packs": {"launcher": {"hidden": {"quests": {"hidden": "why"}}}, "demo-launcher": {"hidden": {}}}},
+            "paths/quests.json": {"quests": quests},
+            "contracts/catalogue.json": {"contracts": []},
+            "crates/crates.json": {"crates": {}},
+        }
+        with tempfile.TemporaryDirectory() as tmp:
+            for name, content in files.items():
+                pathlib.Path(tmp, name).parent.mkdir(exist_ok=True)
+                pathlib.Path(tmp, name).write_text(json.dumps(content))
+
+            sources = {pack: [ref.source for ref in pr.content_references(pathlib.Path(tmp), pack)] for pack in ("launcher", "demo-launcher")}
+
+        self.assertEqual(sources, {"launcher": ['quest "shown" (shown)'], "demo-launcher": ['quest "shown" (shown)', 'quest "hidden" (hidden)']})
 
     def test_asks_for_the_lock_of_a_new_file(self):
         mod_list = {"mods": {"curseforge": [{"displayName": "Bakery", "projectId": "1", "fileId": "2"}]}}
