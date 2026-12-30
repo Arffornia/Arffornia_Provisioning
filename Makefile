@@ -1,5 +1,5 @@
 # Thin wrappers over npm scripts. `make check` is what CI runs (offline-safe).
-.PHONY: install check lint typecheck test build indexes locks docker clean
+.PHONY: install check lint typecheck test build indexes locks progression-check docker clean
 
 install:
 	npm ci
@@ -25,6 +25,13 @@ indexes:
 # Regenerate config/{launcher,server}/modList.lock.json (CI does this on main; only new mods hit the APIs).
 locks:
 	npm run locks
+
+DOCS ?= ../docs
+WEBSITE ?= ../Arffornia_Website
+# Name the goals, quests, contracts, kits and crates a mod change breaks (CI job `progression`). Needs up-to-date checkouts of docs and the website.
+progression-check:
+	DOCS=$(DOCS) python3 -B -m unittest discover -s scripts -p 'test_*.py'
+	python3 -B scripts/pack_references.py --docs $(DOCS) --website $(WEBSITE)
 
 docker:
 	docker build -t config-updater:dev .
