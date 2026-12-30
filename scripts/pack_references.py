@@ -6,8 +6,14 @@
 Starts from the recipe dump committed in Arffornia/docs, compares the mod list of that day with config/<kind>/ here, and
 reads the jars of the mods that changed. The recipe rules are those of the docs' recipe_graph.py. No game, no secret.
 
-Not seen before the next dump: a recipe an upgraded mod keeps under the same name with other ingredients, an item a mod
-builds in code, the recipes KubeJS changes, and what the Arffornia mod itself changes (a GitHub release, not locked).
+Not checked: the order of the goals. It asks if an item can be made once every goal is done; `make slice-proof` in docs
+proves the order. Not seen before the next dump:
+- a recipe an upgraded mod keeps under the same name with other ingredients, and an item a mod builds in code;
+- the recipes KubeJS changes, and what the Arffornia mod itself changes (a GitHub release, not locked);
+- the items and recipes of a jar inside a jar, as Ender IO ships its own;
+- two mods merged into one jar: the second reads as removed, a false alarm.
+A warning does not fail the check: an item is lost unless a new recipe the check cannot read, or an item Almost Unified
+puts in its place, makes up for it.
 Exit code 1 when something points at a lost item, or when the check could not run: the message says which.
 """
 from __future__ import annotations
