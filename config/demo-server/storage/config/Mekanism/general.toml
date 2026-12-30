@@ -1,0 +1,2 @@
+#Off: chunks loaded by the Anchor Upgrade do not count in the FTB Chunks budget of a team. Players keep chunks loaded from the claim map.
+allowChunkloading = false
