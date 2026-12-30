@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T16:47:12.100Z",
+  "generatedAt": "2026-12-29T21:12:21.104Z",
   "files": [
     {
       "path": "config/arffornia-common.toml",
@@ -193,7 +193,7 @@
     },
     {
       "path": "kubejs/server_scripts/demo_recipes.js",
-      "hash": "13f5ae4bb18a50353376e1461cdd17ba8e467682",
+      "hash": "b405a053c888634d5883f24fdd4df3bb992cb0f4",
       "override": true
     },
     {

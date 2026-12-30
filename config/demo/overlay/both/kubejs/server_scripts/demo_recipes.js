@@ -5,6 +5,9 @@ ServerEvents.recipes((event) => {
   // Create crushes this block into 18 nuggets: 1.25 ingots of infused gold came back as 2, without end.
   event.remove({ id: "mekanism:metallurgic_infusing/blackstone_to_gilded_blackstone" });
 
+  // Create cuts one plank into each of these: sawed back, a trapdoor gave three planks.
+  event.remove({ id: /^mekanism:sawing\/(door|trapdoor|fence_gate|pressure_plate)\// });
+
   // The vanilla crafter has no player behind it, so it makes any recipe a goal still locks.
   event.remove({ id: "minecraft:crafter" });
 
