@@ -26,7 +26,7 @@ import tarfile
 import tempfile
 import urllib.request
 import zipfile
-from collections.abc import Iterator
+from collections.abc import Callable, Iterator
 from dataclasses import dataclass, field
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
@@ -66,7 +66,7 @@ class Jar:
     mods: set[str] = field(default_factory=set)
     items: set[str] = field(default_factory=set)
     named: set[str] = field(default_factory=set)
-    recipes: dict[str, set[str]] = field(default_factory=dict)
+    recipes: dict[str, dict] = field(default_factory=dict)
 
 
 @dataclass
@@ -77,7 +77,10 @@ class Changes:
     gone_items: dict[str, str] = field(default_factory=dict)
     gone_recipes: set[str] = field(default_factory=set)
     new_items: set[str] = field(default_factory=set)
-    newly_made: set[str] = field(default_factory=set)
+    new_mods: set[str] = field(default_factory=set)
+    new_recipes: dict[str, dict] = field(default_factory=dict)
+    # Items a new recipe makes, when the check cannot tell whether the recipe runs.
+    uncertain: set[str] = field(default_factory=set)
 
 
 @dataclass(frozen=True)
@@ -147,11 +150,11 @@ def read_jar(content: bytes) -> Jar:
                 jar.named |= {f"{namespace}:{path}" for namespace, path in keys}
             elif recipe := re.fullmatch(r"data/([^/]+)/recipe/(.+)\.json", name):
                 try:
-                    made = outputs(json.loads(archive.read(name)))
+                    body = json.loads(archive.read(name))
                 except ValueError:
                     # The game reads JSON more loosely. Without its result the recipe saves no item: a false alarm at worst.
-                    made = set()
-                jar.recipes[f"{recipe[1]}:{recipe[2]}"] = made
+                    body = {}
+                jar.recipes[f"{recipe[1]}:{recipe[2]}"] = body
     return jar
 
 
@@ -178,12 +181,42 @@ def compare(before: dict[str, Mod], after: dict[str, Mod], items: set[str], fetc
     for key, new_jar in added.items():
         changes.summary.append(f"added {after[key].name}")
         bring(changes, new_jar, Jar())
+    # Another mod may ship the recipe now.
+    changes.gone_recipes -= changes.new_recipes.keys()
     return changes
 
 
 def bring(changes: Changes, new_jar: Jar, old_jar: Jar) -> None:
     changes.new_items |= new_jar.items - old_jar.items
-    changes.newly_made |= {x for id_, made in new_jar.recipes.items() if id_ not in old_jar.recipes for x in made}
+    changes.new_mods |= new_jar.mods
+    changes.new_recipes.update({id_: recipe for id_, recipe in new_jar.recipes.items() if id_ not in old_jar.recipes})
+
+
+def with_new_recipes(graph: dict, changes: Changes, mods: set[str], compact: Callable[[pathlib.Path | None], dict]) -> dict:
+    """The dump's graph with the recipes the changed mods bring, read by the docs' own parser."""
+    mods = mods - changes.gone_mods.keys() | changes.new_mods
+    in_dump = {row[3] for row in graph["recipes"]} | set(graph["skipped_recipes"])
+    rows, unread = [], set()
+    for id_, recipe in changes.new_recipes.items():
+        conditions = recipe.get("neoforge:conditions") or []
+        needed = {c.get("modid") for c in conditions if c.get("type") == "neoforge:mod_loaded"}
+        if id_ in in_dump or not needed <= mods:
+            continue
+        # The docs' parser stops on an assembly step it does not know.
+        if len(needed) < len(conditions) or recipe.get("type") == "create:sequenced_assembly":
+            unread.add(id_)
+            continue
+        type_ = "minecraft:crafting" if str(recipe.get("type")).startswith("minecraft:crafting_") else str(recipe.get("type"))
+        # Not the serializer of the grid recipes: those come with their tags resolved in a dump, not in a jar.
+        rows.append({"id": id_, "type": type_, "serializer": "jar", "ingredients": [], "result": None, "json": recipe})
+    if rows:
+        with tempfile.TemporaryDirectory() as tmp:
+            file = pathlib.Path(tmp, "recipes.jsonl")
+            file.write_text("\n".join(map(json.dumps, rows)), encoding="utf-8")
+            graph = compact(file)
+        unread |= {row["id"] for row in rows} & set(graph["skipped_recipes"])
+    changes.uncertain = {item for id_ in unread for item in outputs(changes.new_recipes[id_])}
+    return graph
 
 
 def without(graph: dict, model: dict, changes: Changes) -> dict:
@@ -205,12 +238,12 @@ def without(graph: dict, model: dict, changes: Changes) -> dict:
 class Reach:
     """What a player with every goal done can get."""
 
-    def __init__(self, rg, graph: dict, model: dict, changes: Changes):
+    def __init__(self, rg, graph: dict, model: dict, changes: Changes, granted: set[str] = frozenset()):
         self.pack = rg.Pack(without(graph, model, changes), model, unwrapped_equivalents=False)
         self.item_kind = rg.ITEM
         ids = self.pack.ids
         found = [i for i in self.pack.world if ids[i] not in changes.gone_items and ids[i].split(":")[0] not in changes.gone_mods]
-        made = [self.pack.index[(rg.ITEM, x)] for x in changes.newly_made if (rg.ITEM, x) in self.pack.index]
+        made = [self.pack.index[(rg.ITEM, x)] for x in granted if (rg.ITEM, x) in self.pack.index]
         self.pack.world = found + made
         self.changes = changes
         self.available = self.pack.reach(self.pack.everything)
@@ -270,31 +303,39 @@ def content_references(resources: pathlib.Path, site_pack: str) -> Iterator[Refe
             yield Reference(f"crate {id_}", loot["item"], is_given=True)
 
 
-def problems(references: list[Reference], items: set[str], changes: Changes, before: Reach, after: Reach) -> list[str]:
+def problems(references: list[Reference], items: set[str], changes: Changes, before: Reach, after: Reach) -> dict[Reference, str]:
     namespaces = {item.split(":")[0] for item in items}
-    found = []
+    found = {}
     for ref in references:
         namespace = ref.id.split(":")[0]
         if not ref.is_item:
             if namespace in changes.gone_mods:
-                found.append(f"{ref.source}: {ref.id} does not exist, {changes.gone_mods[namespace]}")
+                found[ref] = f"{ref.source}: {ref.id} does not exist, {changes.gone_mods[namespace]}"
         elif ref.id in changes.gone_items:
-            found.append(f"{ref.source}: {ref.id} does not exist, {changes.gone_items[ref.id]}")
+            found[ref] = f"{ref.source}: {ref.id} does not exist, {changes.gone_items[ref.id]}"
         elif ref.id not in items | changes.new_items:
             if namespace in namespaces or not ref.hidden_without_mod:
-                found.append(f"{ref.source}: {ref.id} does not exist in this pack")
+                found[ref] = f"{ref.source}: {ref.id} does not exist in this pack"
         elif ref.is_given:
             continue
         elif before.has(ref.id) and not after.has(ref.id):
             lacks = after.lacks(ref.id)
-            found.append(f"{ref.source}: {ref.id} can no longer be made" + (f", it needs {lacks}" if lacks else ", its recipe is gone"))
+            found[ref] = f"{ref.source}: {ref.id} can no longer be made" + (f", it needs {lacks}" if lacks else ", its recipe is gone")
         elif ref.must_be_made and not after.has(ref.id):
-            found.append(f"{ref.source}: {ref.id} cannot be made in this pack")
-    return list(dict.fromkeys(found))
+            found[ref] = f"{ref.source}: {ref.id} cannot be made in this pack"
+    return found
 
 
-def read_dump(docs: pathlib.Path, source: PackSource, work: pathlib.Path) -> tuple[dict, dict, set[str]]:
-    """The recipe graph, the goals and the items of the dump, made by the docs' own scripts."""
+def verdict(rg, before: dict, after: dict, model: dict, references: list[Reference], items: set[str], changes: Changes) -> tuple[list[str], list[str]]:
+    """Failures, then warnings: what is lost unless a new recipe the check cannot read makes it."""
+    dumped = Reach(rg, before, model, Changes())
+    strict = problems(references, items, changes, dumped, Reach(rg, after, model, changes))
+    sure = problems(references, items, changes, dumped, Reach(rg, after, model, changes, changes.uncertain))
+    return list(sure.values()), [text for ref, text in strict.items() if ref not in sure]
+
+
+def read_dump(docs: pathlib.Path, source: PackSource, work: pathlib.Path) -> tuple[Callable[[pathlib.Path | None], dict], dict, set[str]]:
+    """What makes the recipe graph of the dump, the goals and the items, all with the docs' own scripts."""
     archive, model_dir = docs / source.dump, docs / MODEL_DIR
     if not archive.exists():
         raise SystemExit(f"{archive} is missing. If the docs took a new dump, change `dump` and `dumped_at` in {__file__}")
@@ -306,26 +347,40 @@ def read_dump(docs: pathlib.Path, source: PackSource, work: pathlib.Path) -> tup
         if done.returncode:
             raise SystemExit(f"{script} of the docs failed:\n{done.stdout}{done.stderr}")
 
-    run("recipe_graph.py", "compact", work / "dump", "-o", work / "graph.json", "--equivalents", model_dir / "staged-equivalents.json")
+    def compact(new_recipes: pathlib.Path | None = None) -> dict:
+        run("recipe_graph.py", "compact", work / "dump", "-o", work / "graph.json", "--equivalents", model_dir / "staged-equivalents.json",
+            *(["--recipes", new_recipes] if new_recipes else []))
+        return json.loads((work / "graph.json").read_text())
+
     model = NO_GOALS
     if source.goals:
+        compact()
         run("progression_gen.py", work / "graph.json", "-o", work / "model.json", "--pin", model_dir / source.goals,
             "--tags", model_dir / "mod-tags.json", "--tutorial", model_dir / "stage1-tutorial.json")
         model = json.loads((work / "model.json").read_text())
     with open(work / "dump" / "items.jsonl", encoding="utf-8") as lines:
         items = {json.loads(line)["id"] for line in lines}
-    return json.loads((work / "graph.json").read_text()), model, items
+    return compact, model, items
 
 
-def check_pack(name: str, args: argparse.Namespace, rg) -> list[str]:
-    source = PACKS[name]
+def check_pack(name: str, args: argparse.Namespace, rg) -> tuple[list[str], list[str]]:
     with tempfile.TemporaryDirectory() as tmp:
-        graph, model, items = read_dump(args.docs, source, pathlib.Path(tmp))
+        return check_dump(name, args, rg, pathlib.Path(tmp))
+
+
+def check_dump(name: str, args: argparse.Namespace, rg, work: pathlib.Path) -> tuple[list[str], list[str]]:
+    source = PACKS[name]
+    compact, model, items = read_dump(args.docs, source, work)
     if args.goals:
         model = json.loads(args.goals.read_text(encoding="utf-8"))
     resources = args.website / "resources"
     world = json.loads((resources / "content/world-sources.json").read_text(encoding="utf-8"))["items"]
-    graph["sources"] += list(world)
+
+    def graph_with(new_recipes: pathlib.Path | None = None) -> dict:
+        graph = compact(new_recipes)
+        return graph | {"sources": graph["sources"] + list(world)}
+
+    graph = graph_with()
     # The registry can be newer than the dump, which has the recipes.
     registry = json.loads(gzip.decompress((ROOT / "packs" / f"{name}.registry.json.gz").read_bytes()))
     items |= set(registry["items"])
@@ -334,11 +389,12 @@ def check_pack(name: str, args: argparse.Namespace, rg) -> list[str]:
     now = read_mods(json.loads((config / "modList.json").read_text()), json.loads((config / "modList.lock.json").read_text()))
     changes = compare(mods_at(source.dumped_at, source.kind), now, items)
     references = [*goal_references(model), *content_references(resources, source.site_pack)]
-    found = problems(references, items, changes, Reach(rg, graph, model, Changes()), Reach(rg, graph, model, changes))
+    after = with_new_recipes(graph, changes, set(registry["mods"]), graph_with)
+    failures, warnings = verdict(rg, graph, after, model, references, items, changes)
     goals = f"{len(model['milestones'])} goals" if model["milestones"] else "no goals (none is published for it)"
     print(f"{name} pack: {goals}, {len(references)} item references; since the dump: {', '.join(changes.summary) or 'same mods'}. "
-          f"{len(found)} problems.")
-    return found
+          f"{len(failures)} problems, {len(warnings)} warnings.")
+    return failures, [f"{text}, unless a new recipe this check cannot read makes it" for text in warnings]
 
 
 def main(argv: list[str]) -> int:
@@ -354,9 +410,11 @@ def main(argv: list[str]) -> int:
 
     failed = False
     for name in args.pack or PACKS:
-        for problem in check_pack(name, args, recipe_graph):
-            failed = True
-            print(f"::error title={name} pack::{problem}" if os.environ.get("GITHUB_ACTIONS") else f"  {problem}")
+        failures, warnings = check_pack(name, args, recipe_graph)
+        failed |= bool(failures)
+        for level, texts in (("error", failures), ("warning", warnings)):
+            for text in texts:
+                print(f"::{level} title={name} pack::{text}" if os.environ.get("GITHUB_ACTIONS") else f"  {level}: {text}")
     return int(failed)
 
 

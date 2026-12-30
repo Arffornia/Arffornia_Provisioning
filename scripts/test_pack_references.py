@@ -17,7 +17,13 @@ SALT, BRINE = "bakery:salt", "tools:brine"
 ITEMS = {OVEN, DOUGH, BREAD, PRESS, CAKE, SALT, BRINE, "minecraft:wheat", "minecraft:iron_ingot"}
 
 
-def jar(mod: str, items: list[str], recipes: dict[str, str], lang: tuple[str, ...] = ()) -> pr.Jar:
+def recipe(id_: str, needs: str, makes: str) -> dict:
+    json_ = {"type": "minecraft:crafting_shapeless", "ingredients": [{"item": needs}], "result": {"id": makes, "count": 1}}
+    return {"id": id_, "type": "minecraft:crafting", "serializer": json_["type"], "ingredients": [[needs]],
+            "result": {"item": makes, "count": 1}, "json": json_}
+
+
+def jar(mod: str, items: list[str], recipes: dict[str, str], lang: tuple[str, ...] = (), needs: str = "minecraft:wheat", conditions: tuple = ()) -> pr.Jar:
     content = io.BytesIO()
     with zipfile.ZipFile(content, "w") as archive:
         archive.writestr("META-INF/neoforge.mods.toml", f'[[mods]]\nmodId = "{mod}"\n[[dependencies.{mod}]]\nmodId = "minecraft"\n')
@@ -26,7 +32,7 @@ def jar(mod: str, items: list[str], recipes: dict[str, str], lang: tuple[str, ..
         archive.writestr(f"assets/{mod}/lang/en_us.json", json.dumps({f"item.{mod}.{name}": name for name in lang}))
         for name, made in recipes.items():
             archive.writestr(f"data/{mod}/recipe/{name}.json",
-                             json.dumps({"ingredients": [{"item": "minecraft:stick"}], "result": {"id": made}}))
+                             json.dumps(recipe("", needs, made)["json"] | ({"neoforge:conditions": conditions} if conditions else {})))
     return pr.read_jar(content.getvalue())
 
 
@@ -40,32 +46,26 @@ def change(new_bakery: pr.Jar | None) -> pr.Changes:
     return pr.compare(before, after, ITEMS, lambda m: m.file["jar"])
 
 
-def recipe_graph_of_the_dump() -> dict:
-    """wheat -> dough -> bread -> cake, bread in the oven, cake in the press. Salt is found in the world."""
-    names = sorted(ITEMS)
-    index = {name: i for i, name in enumerate(names)}
-    slot = lambda name: [index[name], 1, 0]
-    return {
-        "entries": [[name, 0] for name in names],
-        "alts": [[i] for i in range(len(names))],
-        "types": [["minecraft:crafting", [], "table"], ["bakery:baking", [index[OVEN]], "table"], ["tools:pressing", [index[PRESS]], "table"]],
-        "recipes": [
-            [0, [slot("minecraft:iron_ingot")], [slot(OVEN)], "bakery:oven"],
-            [0, [slot("minecraft:iron_ingot")], [slot(PRESS)], "tools:press"],
-            [0, [slot("minecraft:wheat")], [slot(DOUGH)], "bakery:dough"],
-            [1, [slot(DOUGH)], [slot(BREAD)], "bakery:bread"],
-            [2, [slot(BREAD)], [slot(CAKE)], "tools:cake"],
-            [0, [slot(SALT)], [slot(BRINE)], "tools:brine"],
-        ],
-        "tags": {},
-        "sources": [SALT, "minecraft:wheat", "minecraft:iron_ingot"],
-    }
+def compact(overrides: pathlib.Path | None = None) -> dict:
+    """wheat -> dough -> bread -> cake. Salt is found in the world."""
+    rows = [recipe(OVEN, "minecraft:iron_ingot", OVEN), recipe(PRESS, "minecraft:iron_ingot", PRESS),
+            recipe(DOUGH, "minecraft:wheat", DOUGH), recipe(BREAD, DOUGH, BREAD), recipe(CAKE, BREAD, CAKE), recipe(BRINE, SALT, BRINE)]
+    with tempfile.TemporaryDirectory() as tmp:
+        dump = pathlib.Path(tmp)
+        (dump / "recipes.jsonl").write_text("\n".join(map(json.dumps, rows)))
+        (dump / "items.jsonl").write_text("\n".join(json.dumps({"id": item}) for item in sorted(ITEMS | {"minecraft:crafting_table"})))
+        (dump / "tags.json").write_text("{}")
+        return recipe_graph.compact(dump, overrides) | {"sources": [SALT, "minecraft:crafting_table", "minecraft:wheat", "minecraft:iron_ingot"]}
 
 
-def found(changes: pr.Changes, *references: pr.Reference, graph: dict | None = None, model: dict = pr.NO_GOALS) -> list[str]:
-    graph = graph or recipe_graph_of_the_dump()
-    before, after = (pr.Reach(recipe_graph, graph, model, c) for c in (pr.Changes(), changes))
-    return pr.problems(list(references), ITEMS, changes, before, after)
+def check(changes: pr.Changes, *references: pr.Reference, graph: dict | None = None, model: dict = pr.NO_GOALS) -> tuple[list[str], list[str]]:
+    graph = graph or compact()
+    after = pr.with_new_recipes(graph, changes, {"minecraft", "tools"}, compact)
+    return pr.verdict(recipe_graph, graph, after, model, list(references), ITEMS, changes)
+
+
+def found(changes: pr.Changes, *references: pr.Reference, **options) -> list[str]:
+    return check(changes, *references, **options)[0]
 
 
 class PackReferences(unittest.TestCase):
@@ -100,7 +100,7 @@ class PackReferences(unittest.TestCase):
 
     def test_names_an_item_whose_lost_recipe_has_a_staged_equivalent(self):
         update = change(jar("bakery", ["oven", "dough", "bread"], {"oven": OVEN, "dough": DOUGH}))
-        graph = recipe_graph_of_the_dump()
+        graph = compact()
         equivalent = {"equivalents": ["bakery:bread"], "equivalent_originals": [graph["recipes"][3]]}
 
         self.assertEqual(found(update, pr.Reference("goal", BREAD), graph=graph | equivalent),
@@ -121,6 +121,24 @@ class PackReferences(unittest.TestCase):
         update = change(jar("bakery", ["oven", "dough", "bread"], {"oven": OVEN, "dough": DOUGH, "baking/bread": BREAD}))
 
         self.assertEqual(found(update, pr.Reference("goal", CAKE)), [])
+
+    def bread_only_from(self, needs: str, *conditions: dict) -> tuple[list[str], list[str]]:
+        new = jar("bakery", ["oven", "dough", "bread"], {"toast": BREAD}, needs=needs, conditions=conditions)
+        return check(change(new), pr.Reference("goal", BREAD))
+
+    def test_names_an_item_whose_new_recipe_needs_the_item_itself(self):
+        self.assertEqual(self.bread_only_from(CAKE), (["goal: bakery:bread can no longer be made, its recipe is gone"], []))
+
+    def test_names_an_item_whose_new_recipe_waits_for_an_absent_mod(self):
+        failures, _ = self.bread_only_from("minecraft:wheat", {"type": "neoforge:mod_loaded", "modid": "forest"})
+
+        self.assertEqual(failures, ["goal: bakery:bread can no longer be made, its recipe is gone"])
+
+    def test_only_warns_when_it_cannot_read_the_new_recipe(self):
+        warning = ["goal: bakery:bread can no longer be made, its recipe is gone"]
+
+        self.assertEqual(self.bread_only_from("bakery:new_flour"), ([], warning))
+        self.assertEqual(self.bread_only_from("minecraft:wheat", {"type": "neoforge:tag_empty", "tag": "c:x"}), ([], warning))
 
     def test_accepts_an_item_an_update_draws_in_code(self):
         update = change(jar("bakery", ["oven", "dough"], {"oven": OVEN, "dough": DOUGH, "bread": BREAD}, lang=("bread",)))
