@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30T08:06:32.505Z",
+  "generatedAt": "2026-12-30T08:22:20.797Z",
   "files": [
     {
       "path": "config/ae2-common.toml",
@@ -54,6 +54,11 @@
     {
       "path": "kubejs/assets/ae2/ae2guide/items-blocks-machines/singularities.md",
       "hash": "b6ead4da65c0d19e2c7fd383f22741a34b8eac20",
+      "override": true
+    },
+    {
+      "path": "kubejs/assets/ae2/ae2guide/items-blocks-machines/spatial_anchor.md",
+      "hash": "f8b0cae7cbc2fa8d190317d7092a67c490831b7c",
       "override": true
     },
     {
@@ -168,7 +173,7 @@
     },
     {
       "path": "kubejs/server_scripts/demo_recipes.js",
-      "hash": "b405a053c888634d5883f24fdd4df3bb992cb0f4",
+      "hash": "ae440f601cfb78526a7d804b2de28f4aa1b21b7d",
       "override": true
     },
     {
