@@ -112,6 +112,11 @@ class PackReferences(unittest.TestCase):
 
         self.assertEqual(found(update, pr.Reference("goal", BREAD), model={"milestones": [goal], "stages": []}), [])
 
+    def test_accepts_a_crate_item_that_lost_its_recipe_because_the_crate_gives_it(self):
+        update = change(jar("bakery", ["oven", "dough", "bread"], {"oven": OVEN, "dough": DOUGH}))
+
+        self.assertEqual(found(update, pr.Reference("crate", BREAD, is_given=True)), [])
+
     def test_accepts_a_recipe_an_update_renamed(self):
         update = change(jar("bakery", ["oven", "dough", "bread"], {"oven": OVEN, "dough": DOUGH, "baking/bread": BREAD}))
 

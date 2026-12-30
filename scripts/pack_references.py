@@ -87,7 +87,9 @@ class Reference:
     is_item: bool = True
     # The website hides a quest about a mod the pack does not have; a goal, a kit or a crate has no such filter.
     hidden_without_mod: bool = False
-    # A goal must be craftable. Elsewhere an item no recipe makes can be right: a crate or a chest gives it.
+    # A kit or a crate hands the item over, so it needs no recipe.
+    is_given: bool = False
+    # A goal must be craftable. A quest may ask for an item only found in the world, which the dump does not show.
     must_be_made: bool = False
 
 
@@ -262,10 +264,10 @@ def content_references(resources: pathlib.Path, site_pack: str) -> Iterator[Refe
         kit = json.loads(file.read_text(encoding="utf-8"))
         for content in kit["contents"]:
             if content["type"] == "item":
-                yield Reference(f"kit \"{kit['label']['en']}\" ({kit['id']})", content["item"])
+                yield Reference(f"kit \"{kit['label']['en']}\" ({kit['id']})", content["item"], is_given=True)
     for id_, crate in read("crates/crates.json")["crates"].items():
         for loot in crate["loot"]:
-            yield Reference(f"crate {id_}", loot["item"])
+            yield Reference(f"crate {id_}", loot["item"], is_given=True)
 
 
 def problems(references: list[Reference], items: set[str], changes: Changes, before: Reach, after: Reach) -> list[str]:
@@ -281,6 +283,8 @@ def problems(references: list[Reference], items: set[str], changes: Changes, bef
         elif ref.id not in items | changes.new_items:
             if namespace in namespaces or not ref.hidden_without_mod:
                 found.append(f"{ref.source}: {ref.id} does not exist in this pack")
+        elif ref.is_given:
+            continue
         elif before.has(ref.id) and not after.has(ref.id):
             lacks = after.lacks(ref.id)
             found.append(f"{ref.source}: {ref.id} can no longer be made" + (f", it needs {lacks}" if lacks else ", its recipe is gone"))
