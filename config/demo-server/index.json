@@ -1,6 +1,11 @@
 {
-  "generatedAt": "2026-12-29T21:12:21.104Z",
+  "generatedAt": "2026-12-30T08:19:53.112Z",
   "files": [
+    {
+      "path": "config/Mekanism/general.toml",
+      "hash": "a33a8df18fdd9b5448fc5b336151c7f8d98732cd",
+      "override": true
+    },
     {
       "path": "config/arffornia-common.toml",
       "hash": "7e99c9b9533e83c7bce7be47103e3327fa28bc8f",
@@ -69,6 +74,11 @@
     {
       "path": "defaultconfigs/ftbxmodcompat/ftbxmodcompat.snbt",
       "hash": "21b37eb5e59104ea64b232af7be92ef00b9fc4cc",
+      "override": true
+    },
+    {
+      "path": "kubejs/assets/ae2/ae2guide/items-blocks-machines/spatial_anchor.md",
+      "hash": "f8b0cae7cbc2fa8d190317d7092a67c490831b7c",
       "override": true
     },
     {
@@ -193,7 +203,7 @@
     },
     {
       "path": "kubejs/server_scripts/demo_recipes.js",
-      "hash": "b405a053c888634d5883f24fdd4df3bb992cb0f4",
+      "hash": "ae440f601cfb78526a7d804b2de28f4aa1b21b7d",
       "override": true
     },
     {
