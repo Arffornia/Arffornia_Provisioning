@@ -22,6 +22,9 @@ Two things in one repo:
 - `src/configUpdater.ts` — entrypoint of the image (env: `KIND`, `BASE_URL`, `INSTALL_BASE_PATH`, `MODS_DIR_NAME`).
 - `generateIndexes.ts` — assembles the server and launcher `storage/` then regenerates the three `index.json` (`make indexes`).
 - `tests/` — Jest tests.
+- `scripts/pack_references.py` — what a mod change takes away from the goals and the website content. It starts from the
+  recipe dump committed in Arffornia/docs and reads the jars of the changed mods; its header lists what it cannot see.
+  When docs takes a new dump, change `dump` and `dumped_at` there.
 - `Dockerfile`, `.github/workflows/build_app.yml` — image build (tags `updater-*`).
 - `.github/workflows/generateExtIndex.yml` — bot commit "🔃 Update indexes" on every push to `main`.
 
@@ -31,6 +34,7 @@ npm ci
 make check      # typecheck + tests + build (CI)
 make test
 make indexes    # after any storage/ change
+make progression-check   # goals, quests, contracts, kits and crates a mod change breaks (DOCS=, WEBSITE= checkouts; CI job `progression`)
 make docker
 ```
 

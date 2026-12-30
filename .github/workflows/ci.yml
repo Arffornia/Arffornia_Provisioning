@@ -28,3 +28,29 @@ jobs:
 
       - name: Check (typecheck, tests, build)
         run: make check
+
+  # Goals, quests, contracts, kits and crates that point at an item a mod change takes away.
+  progression:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          # The mod list of the day of the recipe dump is read from the history.
+          fetch-depth: 0
+
+      - uses: actions/checkout@v7
+        with:
+          repository: Arffornia/docs
+          path: .progression/docs
+
+      - uses: actions/checkout@v7
+        with:
+          repository: Arffornia/Arffornia_Website
+          path: .progression/website
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+
+      - name: Check
+        run: make progression-check DOCS=.progression/docs WEBSITE=.progression/website
