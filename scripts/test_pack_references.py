@@ -61,9 +61,9 @@ def recipe_graph_of_the_dump() -> dict:
     }
 
 
-def found(changes: pr.Changes, *references: pr.Reference, graph: dict | None = None) -> list[str]:
+def found(changes: pr.Changes, *references: pr.Reference, graph: dict | None = None, model: dict = pr.NO_GOALS) -> list[str]:
     graph = graph or recipe_graph_of_the_dump()
-    before, after = (pr.Reach(recipe_graph, graph, pr.NO_GOALS, c) for c in (pr.Changes(), changes))
+    before, after = (pr.Reach(recipe_graph, graph, model, c) for c in (pr.Changes(), changes))
     return pr.problems(list(references), ITEMS, changes, before, after)
 
 
@@ -104,6 +104,12 @@ class PackReferences(unittest.TestCase):
 
         self.assertEqual(found(update, pr.Reference("goal", BREAD), graph=graph | equivalent),
                          ["goal: bakery:bread can no longer be made, its recipe is gone"])
+
+    def test_accepts_a_lost_recipe_that_a_goal_locks_because_the_website_pack_writes_it(self):
+        update = change(jar("bakery", ["oven", "dough", "bread"], {"oven": OVEN, "dough": DOUGH}))
+        goal = {"key": "bakery/bread", "stage": 1, "requires": [], "unlocks": [{"item": BREAD, "recipes": [{"id": BREAD}]}]}
+
+        self.assertEqual(found(update, pr.Reference("goal", BREAD), model={"milestones": [goal], "stages": []}), [])
 
     def test_accepts_a_recipe_an_update_renamed(self):
         update = change(jar("bakery", ["oven", "dough", "bread"], {"oven": OVEN, "dough": DOUGH, "baking/bread": BREAD}))

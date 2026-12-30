@@ -182,14 +182,17 @@ def bring(changes: Changes, new_jar: Jar, old_jar: Jar) -> None:
     changes.newly_made |= {x for id_, made in new_jar.recipes.items() if id_ not in old_jar.recipes for x in made}
 
 
-def without(graph: dict, changes: Changes) -> dict:
+def without(graph: dict, model: dict, changes: Changes) -> dict:
     """The recipe graph of the dump, less the recipes the mod changes took away."""
     gone = {i for i, entry in enumerate(graph["entries"]) if entry[0] in changes.gone_items}
+
+    # The website pack writes these in full, so they outlive the mod's own file.
+    locked = {recipe["id"] for goal in model["milestones"] for unlock in goal["unlocks"] for recipe in unlock.get("recipes") or []}
 
     def stays(row: list) -> bool:
         type_, _, made, id_ = row
         namespaces = {id_.split(":")[0], graph["types"][type_][0].split(":")[0]}
-        return (id_ not in changes.gone_recipes and not namespaces & changes.gone_mods.keys()
+        return ((id_ in locked or id_ not in changes.gone_recipes and not namespaces & changes.gone_mods.keys())
                 and not any(set(graph["alts"][slot[0]]) <= gone for slot in made))
 
     return graph | {part: [row for row in graph.get(part, []) if stays(row)] for part in ("recipes", "equivalent_originals")}
@@ -199,7 +202,7 @@ class Reach:
     """What a player with every goal done can get."""
 
     def __init__(self, rg, graph: dict, model: dict, changes: Changes):
-        self.pack = rg.Pack(without(graph, changes), model, unwrapped_equivalents=False)
+        self.pack = rg.Pack(without(graph, model, changes), model, unwrapped_equivalents=False)
         self.item_kind = rg.ITEM
         ids = self.pack.ids
         found = [i for i in self.pack.world if ids[i] not in changes.gone_items and ids[i].split(":")[0] not in changes.gone_mods]
