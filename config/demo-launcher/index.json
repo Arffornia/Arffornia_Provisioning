@@ -1,6 +1,11 @@
 {
-  "generatedAt": "2026-12-29T21:12:21.118Z",
+  "generatedAt": "2026-12-30T08:22:20.797Z",
   "files": [
+    {
+      "path": "config/ae2-common.toml",
+      "hash": "9a4f4735646683a6917d33b844405d4d5b3f4d84",
+      "override": true
+    },
     {
       "path": "config/arffornia-common.toml",
       "hash": "13d6a391b147498cc0518f4d0a052fed1412d4da",
@@ -39,6 +44,21 @@
     {
       "path": "defaultconfigs/ftbxmodcompat/ftbxmodcompat.snbt",
       "hash": "21b37eb5e59104ea64b232af7be92ef00b9fc4cc",
+      "override": true
+    },
+    {
+      "path": "kubejs/assets/ae2/ae2guide/items-blocks-machines/condenser.md",
+      "hash": "2dc35090d3c5acf3fa8f73e19d6b8a05f90174f6",
+      "override": true
+    },
+    {
+      "path": "kubejs/assets/ae2/ae2guide/items-blocks-machines/singularities.md",
+      "hash": "b6ead4da65c0d19e2c7fd383f22741a34b8eac20",
+      "override": true
+    },
+    {
+      "path": "kubejs/assets/ae2/ae2guide/items-blocks-machines/spatial_anchor.md",
+      "hash": "f8b0cae7cbc2fa8d190317d7092a67c490831b7c",
       "override": true
     },
     {
@@ -153,7 +173,7 @@
     },
     {
       "path": "kubejs/server_scripts/demo_recipes.js",
-      "hash": "b405a053c888634d5883f24fdd4df3bb992cb0f4",
+      "hash": "ae440f601cfb78526a7d804b2de28f4aa1b21b7d",
       "override": true
     },
     {

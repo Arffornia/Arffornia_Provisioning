@@ -1,0 +1,2 @@
+#Off on purpose: teams choose which chunks stay loaded on the FTB Chunks map.
+allowChunkloading = false

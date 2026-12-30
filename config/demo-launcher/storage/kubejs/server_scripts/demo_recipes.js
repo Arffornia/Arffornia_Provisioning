@@ -11,6 +11,9 @@ ServerEvents.recipes((event) => {
   // The vanilla crafter has no player behind it, so it makes any recipe a goal still locks.
   event.remove({ id: "minecraft:crafter" });
 
+  // Teams keep chunks loaded from the FTB Chunks map, and AE2 has no setting that turns its own loader off.
+  event.remove({ id: "ae2:network/blocks/spatial_anchor" });
+
   // Mystical Agriculture gives these through tags that no mod of the demo fills: crafted, they give nothing.
   const emptyEssenceRecipes = [
     "common/aluminum_ingot",
