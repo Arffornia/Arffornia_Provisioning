@@ -79,7 +79,7 @@ class Changes:
     new_items: set[str] = field(default_factory=set)
     new_mods: set[str] = field(default_factory=set)
     new_recipes: dict[str, dict] = field(default_factory=dict)
-    # Items a new recipe makes, when the check cannot tell whether the recipe runs.
+    # Items the check cannot call lost: a new recipe it cannot read makes them, or a twin takes their place.
     uncertain: set[str] = field(default_factory=set)
 
 
@@ -215,8 +215,16 @@ def with_new_recipes(graph: dict, changes: Changes, mods: set[str], compact: Cal
             file.write_text("\n".join(map(json.dumps, rows)), encoding="utf-8")
             graph = compact(file)
         unread |= {row["id"] for row in rows} & set(graph["skipped_recipes"])
-    changes.uncertain = {item for id_ in unread for item in outputs(changes.new_recipes[id_])}
+    changes.uncertain |= {item for id_ in unread for item in outputs(changes.new_recipes[id_])}
     return graph
+
+
+def allow_for_twins(graph: dict, changes: Changes, mods: set[str]) -> None:
+    """Almost Unified puts one mod's item in the recipes and tags of the others before the dump, which no longer shows what
+    they had. When that mod leaves, another mod's item takes the place, or nothing does."""
+    if "almostunified" in mods:
+        changes.uncertain |= {item for _, _, made, id_ in graph["recipes"] if id_.split(":")[0] not in changes.gone_mods
+                              for slot in made for i in graph["alts"][slot[0]] if (item := graph["entries"][i][0]) in changes.gone_items}
 
 
 def without(graph: dict, model: dict, changes: Changes) -> dict:
@@ -327,7 +335,7 @@ def problems(references: list[Reference], items: set[str], changes: Changes, bef
 
 
 def verdict(rg, before: dict, after: dict, model: dict, references: list[Reference], items: set[str], changes: Changes) -> tuple[list[str], list[str]]:
-    """Failures, then warnings: what is lost unless a new recipe the check cannot read makes it."""
+    """Failures, then warnings: what is lost unless something in `uncertain` makes up for it."""
     dumped = Reach(rg, before, model, Changes())
     strict = problems(references, items, changes, dumped, Reach(rg, after, model, changes))
     sure = problems(references, items, changes, dumped, Reach(rg, after, model, changes, changes.uncertain))
@@ -390,11 +398,12 @@ def check_dump(name: str, args: argparse.Namespace, rg, work: pathlib.Path) -> t
     changes = compare(mods_at(source.dumped_at, source.kind), now, items)
     references = [*goal_references(model), *content_references(resources, source.site_pack)]
     after = with_new_recipes(graph, changes, set(registry["mods"]), graph_with)
+    allow_for_twins(graph, changes, set(registry["mods"]))
     failures, warnings = verdict(rg, graph, after, model, references, items, changes)
     goals = f"{len(model['milestones'])} goals" if model["milestones"] else "no goals (none is published for it)"
     print(f"{name} pack: {goals}, {len(references)} item references; since the dump: {', '.join(changes.summary) or 'same mods'}. "
           f"{len(failures)} problems, {len(warnings)} warnings.")
-    return failures, [f"{text}, unless a new recipe this check cannot read makes it" for text in warnings]
+    return failures, [f"{text}, unless a new recipe or an item Almost Unified puts in its place makes up for it" for text in warnings]
 
 
 def main(argv: list[str]) -> int:

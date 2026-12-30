@@ -140,6 +140,17 @@ class PackReferences(unittest.TestCase):
         self.assertEqual(self.bread_only_from("bakery:new_flour"), ([], warning))
         self.assertEqual(self.bread_only_from("minecraft:wheat", {"type": "neoforge:tag_empty", "tag": "c:x"}), ([], warning))
 
+    def test_only_warns_when_almost_unified_may_replace_the_lost_item(self):
+        """The dump shows Bakery's bread as the result of a recipe of Tools."""
+        graph = compact()
+        next(row for row in graph["recipes"] if row[3] == PRESS)[2] = next(row for row in graph["recipes"] if row[3] == BREAD)[2]
+        lost = "goal: tools:cake can no longer be made, it needs bakery:bread (Bakery was removed)"
+        for mods, expected in (({"tools"}, ([lost], [])), ({"tools", "almostunified"}, ([], [lost]))):
+            changes = change(None)
+            pr.allow_for_twins(graph, changes, mods)
+
+            self.assertEqual(pr.verdict(recipe_graph, graph, graph, pr.NO_GOALS, [pr.Reference("goal", CAKE)], ITEMS, changes), expected)
+
     def test_accepts_an_item_an_update_draws_in_code(self):
         update = change(jar("bakery", ["oven", "dough"], {"oven": OVEN, "dough": DOUGH, "bread": BREAD}, lang=("bread",)))
 
